@@ -3,30 +3,84 @@
 {% block title %}{{ 'login.title'|trans }}{% endblock %}
 
 {% block body %}
-    <form method="post">
-        {% if error %}
-            <div class="alert alert-danger">
-                {{ error.messageKey|trans(error.messageData, 'security') }}
+    <main class="login-layout">
+
+        <div class="login-image">
+            {% if background_image %}
+                <picture>
+                    <source
+                        media="(min-width: 901px)"
+                        srcset="{{ asset(background_image) }}"
+                    >
+                    <img
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                        alt=""
+                    >
+                </picture>
+            {% endif %}
+        </div>
+
+        <div class="login-content">
+            <div class="login-container">
+
+                <div class="login-logo">
+                    <img src="{{ asset('images/admin/logo.svg') }}"
+                         alt="Logo">
+                </div>
+
+                <h1>{{ 'login.title'|trans }}</h1>
+
+                <form method="post" class="login-form">
+
+                    {% if error %}
+                        <div class="login-error" role="alert">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                    {% endif %}
+
+                    <div class="login-field">
+                        <label for="username">
+                            {{ 'login.email'|trans }}
+                        </label>
+
+                        <input
+                            type="email"
+                            value="{{ last_username }}"
+                            name="_username"
+                            id="username"
+                            placeholder="{{ 'login.email'|trans }}"
+                            autocomplete="email"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">
+                            {{ 'login.password'|trans }}
+                        </label>
+
+                        <input
+                            type="password"
+                            name="_password"
+                            id="password"
+                            placeholder="{{ 'login.password'|trans }}"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <input type="hidden"
+                           name="_csrf_token"
+                           value="{{ csrf_token('authenticate') }}">
+
+                    <button type="submit" class="login-submit">
+                        {{ 'login.submit'|trans }}
+                    </button>
+
+                </form>
             </div>
-        {% endif %}
+        </div>
 
-        <h1>{{ 'login.title'|trans }}</h1>
-
-        <label for="username">{{ 'login.email'|trans }}</label>
-        <input type="email" value="{{ last_username }}"
-               name="_username" id="username"
-               autocomplete="email" required autofocus>
-
-        <label for="password">{{ 'login.password'|trans }}</label>
-        <input type="password" name="_password"
-               id="password"
-               autocomplete="current-password" required>
-
-        <input type="hidden" name="_csrf_token"
-               value="{{ csrf_token('authenticate') }}">
-
-        <button type="submit">
-            {{ 'login.submit'|trans }}
-        </button>
-    </form>
+    </main>
 {% endblock %}

@@ -1,13 +1,12 @@
-/* Dashboard layout */
+/* ==============================
+   Dashboard layout
+   ============================== */
 
 .dashboard {
     display: flex;
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--color-background);
     color: var(--color-text);
-    font-family: var(--font-family-base);
-    font-size: var(--font-size-base);
-    line-height: var(--line-height-base);
 }
 
 .dashboard-content {
@@ -16,21 +15,25 @@
     padding: var(--spacing-2xl);
 }
 
-/* Sidebar */
+/* ==============================
+   Sidebar
+   ============================== */
 
 .dashboard-sidebar {
     display: flex;
     flex-direction: column;
     width: var(--sidebar-width);
-    height: 100vh;
+    height: 100dvh;
+
     position: sticky;
     top: 0;
     flex-shrink: 0;
-    box-sizing: border-box;
+
     background-color: var(--sidebar-background);
     color: var(--sidebar-text);
     box-shadow: var(--shadow-md);
-    overflow: hidden;
+
+    overflow: visible;
     transition: width var(--transition-normal);
 }
 
@@ -38,9 +41,9 @@
     width: var(--sidebar-width-collapsed);
 }
 
-/* Header */
-
-/* Header */
+/* ==============================
+   Header
+   ============================== */
 
 .sidebar-header {
     display: flex;
@@ -48,12 +51,16 @@
     justify-content: space-between;
     gap: var(--spacing-sm);
     padding: var(--spacing-lg);
+
     height: var(--sidebar-header-height);
     flex-shrink: 0;
+
     border-bottom: 1px solid var(--sidebar-border);
 }
 
-/* Brand */
+/* ==============================
+   Brand
+   ============================== */
 
 .sidebar-brand {
     display: flex;
@@ -68,10 +75,13 @@
     display: block;
     width: auto;
     height: auto;
-    max-width: 100%;
+
+    max-width: min(100%, var(--sidebar-logo-width));
     max-height: var(--sidebar-logo-height);
+
     object-fit: contain;
     object-position: left center;
+
     transition: opacity var(--transition-fast);
 }
 
@@ -79,25 +89,32 @@
     opacity: 0.8;
 }
 
-/* Toggle */
+/* ==============================
+   Toggle
+   ============================== */
 
 .sidebar-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
     margin-left: auto;
     width: var(--sidebar-toggle-size);
     height: var(--sidebar-toggle-size);
+
     border: none;
     border-radius: var(--radius-md);
+
     background: transparent;
     color: var(--sidebar-text-muted);
+
     cursor: pointer;
 
-    transition: background-color var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-fast);
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
 }
 
 .sidebar-toggle:hover {
@@ -118,7 +135,9 @@
     display: none;
 }
 
-/* Collapsed header */
+/* ==============================
+   Collapsed header
+   ============================== */
 
 .collapsed .sidebar-brand {
     display: none;
@@ -141,7 +160,9 @@
     display: block;
 }
 
-/* Navigation */
+/* ==============================
+   Navigation
+   ============================== */
 
 .sidebar-navigation {
     flex: 1;
@@ -160,19 +181,23 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
+
     height: var(--sidebar-link-height);
     margin: var(--spacing-xs) var(--spacing-sm);
     padding: 0 var(--spacing-md);
-    box-sizing: border-box;
+
     border-radius: var(--radius-lg);
+
     color: var(--sidebar-text-muted);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
+
     text-decoration: none;
     white-space: nowrap;
 
-    transition: background-color var(--transition-fast),
-    color var(--transition-fast);
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
 }
 
 .sidebar-link:hover {
@@ -184,6 +209,7 @@
     width: var(--sidebar-icon-size);
     height: var(--sidebar-icon-size);
     flex-shrink: 0;
+
     transition: transform var(--transition-fast);
 }
 
@@ -195,7 +221,9 @@
     transform: scale(0.95);
 }
 
-/* Active navigation */
+/* ==============================
+   Active navigation
+   ============================== */
 
 .sidebar-link.active,
 .sidebar-link[aria-current="page"] {
@@ -204,7 +232,9 @@
     box-shadow: var(--shadow-sm);
 }
 
-/* Labels */
+/* ==============================
+   Labels
+   ============================== */
 
 .sidebar-label {
     white-space: nowrap;
@@ -219,10 +249,17 @@
     padding: 0;
 }
 
-/* Submenu */
+/* ==============================
+   Submenu
+   ============================== */
 
 .sidebar-navigation .sidebar-submenu {
-    margin: var(--spacing-xs) var(--spacing-lg) var(--spacing-sm) 31px;
+    margin:
+        var(--spacing-xs)
+        var(--spacing-lg)
+        var(--spacing-sm)
+        var(--spacing-2xl);
+
     padding-left: var(--spacing-md);
     border-left: 1px solid var(--sidebar-border);
 }
@@ -231,14 +268,18 @@
     display: block;
     padding: var(--spacing-sm) var(--spacing-md);
     margin: var(--spacing-xs) 0;
+
     border-radius: var(--radius-md);
+
     color: var(--sidebar-text-muted);
     font-size: var(--font-size-sm);
+
     text-decoration: none;
     white-space: nowrap;
 
-    transition: background-color var(--transition-fast),
-    color var(--transition-fast);
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
 }
 
 .sidebar-submenu a:hover {
@@ -255,7 +296,9 @@
     display: none;
 }
 
-/* Footer */
+/* ==============================
+   Footer
+   ============================== */
 
 .sidebar-footer {
     margin-top: auto;
@@ -268,75 +311,10 @@
     color: var(--color-text-inverse);
 }
 
-/* Keyboard accessibility */
+/* ==============================
+   Language switcher
+   ============================== */
 
-.sidebar-link:focus-visible,
-.sidebar-toggle:focus-visible,
-.sidebar-submenu a:focus-visible {
-    outline: 2px solid var(--color-primary-light);
-    outline-offset: -2px;
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-    .dashboard-sidebar,
-    .dashboard-sidebar * {
-        transition: none;
-    }
-}
-
-/* Brand */
-
-.sidebar-header {
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-sm);
-    min-height: 80px;
-}
-
-.sidebar-brand {
-    display: flex;
-    align-items: center;
-    flex: 0 1 auto;
-    min-width: 0;
-    height: 40px;
-    overflow: hidden;
-    text-decoration: none;
-}
-
-.sidebar-logo {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 40px;
-    object-fit: contain;
-    object-position: left center;
-}
-
-.sidebar-brand:hover .sidebar-logo {
-    opacity: 0.8;
-}
-
-.sidebar-toggle {
-    flex-shrink: 0;
-}
-
-.collapsed .sidebar-brand {
-    display: none;
-}
-
-.collapsed .sidebar-header {
-    justify-content: center;
-}
-
-/* Allow dropdowns outside the sidebar */
-.dashboard-sidebar {
-    overflow: visible;
-}
-
-/* Language switcher */
 .sidebar-language-switcher {
     margin: var(--spacing-xs) var(--spacing-sm);
 }
@@ -344,8 +322,10 @@
 .sidebar-language-switcher .dropdown-trigger {
     height: var(--sidebar-link-height);
     padding: 0 var(--spacing-md);
+
     border: none;
     border-radius: var(--radius-lg);
+
     background-color: transparent;
     color: var(--sidebar-text-muted);
     font-weight: var(--font-weight-medium);
@@ -362,10 +342,10 @@
     height: var(--sidebar-icon-size);
 }
 
-/* Open upwards */
 .sidebar-language-switcher .dropdown-menu {
     top: auto;
     bottom: calc(100% + var(--spacing-xs));
+
     background-color: var(--sidebar-background);
     border-color: var(--sidebar-border);
 }
@@ -384,7 +364,10 @@
     color: var(--color-text-inverse);
 }
 
-/* Collapsed sidebar */
+/* ==============================
+   Collapsed language switcher
+   ============================== */
+
 .collapsed .sidebar-language-switcher .dropdown-label,
 .collapsed .sidebar-language-switcher .dropdown-chevron {
     display: none;
@@ -398,5 +381,23 @@
 .collapsed .sidebar-language-switcher .dropdown-menu {
     left: calc(100% + var(--spacing-lg));
     bottom: 0;
-    min-width: 160px;
+    min-width: var(--sidebar-logo-width);
+}
+
+/* ==============================
+   Accessibility
+   ============================== */
+
+.sidebar-link:focus-visible,
+.sidebar-toggle:focus-visible,
+.sidebar-submenu a:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-sidebar,
+    .dashboard-sidebar * {
+        transition: none;
+    }
 }

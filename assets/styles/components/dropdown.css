@@ -1,27 +1,40 @@
-/* Dropdown container */
+/* ==============================
+   Container
+   ============================== */
+
 .dropdown {
     position: relative;
     width: 100%;
 }
 
-/* Trigger */
+/* ==============================
+   Trigger
+   ============================== */
+
 .dropdown-trigger {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
+
     width: 100%;
-    min-height: 44px;
+    min-height: var(--dropdown-height);
     padding: var(--spacing-sm) var(--spacing-md);
+
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
+
     background-color: var(--color-surface);
     color: var(--color-text);
-    font: inherit;
+
     font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
     cursor: pointer;
     text-align: left;
-    transition: background-color var(--transition-fast),
-    border-color var(--transition-fast);
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
 }
 
 .dropdown-trigger:hover {
@@ -30,8 +43,8 @@
 }
 
 .dropdown-trigger svg {
-    width: 20px;
-    height: 20px;
+    width: var(--dropdown-icon-size);
+    height: var(--dropdown-icon-size);
     flex-shrink: 0;
 }
 
@@ -43,11 +56,15 @@
     white-space: nowrap;
 }
 
-/* Chevron */
+/* ==============================
+   Chevron
+   ============================== */
+
 .dropdown-trigger .dropdown-chevron {
-    width: 16px;
-    height: 16px;
+    width: var(--dropdown-chevron-size);
+    height: var(--dropdown-chevron-size);
     margin-left: auto;
+
     transition: transform var(--transition-fast);
 }
 
@@ -55,29 +72,38 @@
     transform: rotate(180deg);
 }
 
-/* Menu */
+/* ==============================
+   Menu
+   ============================== */
+
 .dropdown-menu {
     position: absolute;
     top: calc(100% + var(--spacing-xs));
     left: 0;
+
     min-width: 100%;
     width: max-content;
-    max-width: 320px;
+    max-width: var(--dropdown-max-width);
+
     padding: var(--spacing-xs);
+
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
-    z-index: 100;
+
+    z-index: var(--dropdown-z-index);
 }
 
-/* Upward opening variant */
 .dropdown-up .dropdown-menu {
     top: auto;
     bottom: calc(100% + var(--spacing-xs));
 }
 
-/* Search */
+/* ==============================
+   Search
+   ============================== */
+
 .dropdown-search {
     padding: var(--spacing-xs);
     border-bottom: 1px solid var(--color-border);
@@ -87,22 +113,27 @@
 .dropdown-search input {
     width: 100%;
     padding: var(--spacing-sm) var(--spacing-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+
     background-color: var(--color-background);
     color: var(--color-text);
-    font: inherit;
+
     font-size: var(--font-size-sm);
 }
 
 .dropdown-search input:focus {
     outline: none;
-    border-color: var(--color-primary);
+    border-color: var(--input-border-focus);
 }
 
-/* Items */
+/* ==============================
+   Items
+   ============================== */
+
 .dropdown-items {
-    max-height: 240px;
+    max-height: var(--dropdown-max-height);
     overflow-y: auto;
     scrollbar-width: thin;
 }
@@ -112,18 +143,24 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-md);
+
     padding: var(--spacing-sm) var(--spacing-md);
     border-radius: var(--radius-md);
+
     color: var(--color-text);
     font-size: var(--font-size-sm);
+
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--transition-fast),
-    color var(--transition-fast);
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
 }
 
 .dropdown-item:hover {
     background-color: var(--color-background);
+    color: var(--color-text);
 }
 
 .dropdown-item.selected {
@@ -133,18 +170,24 @@
 }
 
 .dropdown-item svg {
-    width: 16px;
-    height: 16px;
+    width: var(--dropdown-chevron-size);
+    height: var(--dropdown-chevron-size);
     flex-shrink: 0;
 }
 
-/* Hidden state */
+/* ==============================
+   Hidden state
+   ============================== */
+
 .dropdown-menu[hidden],
 .dropdown-item[hidden] {
     display: none;
 }
 
-/* Accessibility */
+/* ==============================
+   Accessibility
+   ============================== */
+
 .dropdown-trigger:focus-visible,
 .dropdown-item:focus-visible {
     outline: 2px solid var(--color-primary);

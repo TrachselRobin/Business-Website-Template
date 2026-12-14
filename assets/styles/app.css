@@ -1,14 +1,23 @@
-@import './admin/variables.css';
-@import './admin/sidebar.css';
+/* Design system */
+@import './variables.css';
+@import './typography.css';
+
+/* Generic components */
 @import './components/dropdown.css';
 
-body {
-    margin: 0;
-    padding: 0;
-}
+/* Admin */
+@import './admin/sidebar.css';
+@import './admin/login.css';
+
+/* Global reset */
 
 *,
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
 }

@@ -1,0 +1,202 @@
+/* ==============================
+   Login layout
+   ============================== */
+
+.login-layout {
+    display: grid;
+    grid-template-columns: var(--login-image-width) 1fr;
+    min-height: 100dvh;
+
+    background-color: var(--login-background);
+    color: var(--color-text);
+}
+
+/* ==============================
+   Background image
+   ============================== */
+
+.login-image {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--login-image-background);
+}
+
+.login-image picture,
+.login-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.login-image img {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ==============================
+   Login content
+   ============================== */
+
+.login-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3xl);
+}
+
+.login-container {
+    width: 100%;
+    max-width: var(--login-form-max-width);
+}
+
+/* ==============================
+   Logo and title
+   ============================== */
+
+.login-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-3xl);
+}
+
+.login-logo img {
+    width: auto;
+    max-width: var(--login-logo-width);
+    height: var(--login-logo-height);
+    object-fit: contain;
+}
+
+.login-container h1 {
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* ==============================
+   Form
+   ============================== */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.login-field input {
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 var(--spacing-lg);
+
+    background-color: var(--input-background);
+    color: var(--color-text);
+
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: var(--input-border-focus);
+    box-shadow: var(--shadow-focus);
+}
+
+/* ==============================
+   Submit button
+   ============================== */
+
+.login-submit {
+    width: 100%;
+    height: var(--button-height);
+    margin-top: var(--spacing-sm);
+
+    background-color: var(--button-background);
+    color: var(--button-text);
+
+    border: none;
+    border-radius: var(--button-radius);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast);
+}
+
+.login-submit:hover {
+    background-color: var(--button-background-hover);
+}
+
+.login-submit:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: var(--spacing-xs);
+}
+
+/* ==============================
+   Error message
+   ============================== */
+
+.login-error {
+    padding: var(--spacing-md) var(--spacing-lg);
+
+    background-color: var(--color-danger-background);
+    color: var(--color-danger-text);
+
+    border: 1px solid var(--color-danger-border);
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+}
+
+/* ==============================
+   Responsive layout
+   ============================== */
+
+@media (max-width: 1200px) {
+    .login-layout {
+        --login-image-width: 50%;
+    }
+
+    .login-content {
+        padding: var(--spacing-2xl);
+    }
+}
+
+@media (max-width: 900px) {
+    .login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .login-image {
+        display: none;
+    }
+
+    .login-content {
+        min-height: 100dvh;
+        padding: var(--spacing-xl);
+    }
+}
+
+@media (max-width: 480px) {
+    .login-logo {
+        margin-bottom: var(--spacing-2xl);
+    }
+
+    .login-container h1 {
+        font-size: var(--font-size-h2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-layout * {
+        transition: none;
+    }
+}

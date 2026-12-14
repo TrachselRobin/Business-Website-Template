@@ -1,0 +1,224 @@
+:root {
+    /* ==============================
+       Brand colors
+       ============================== */
+
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-light: #dbeafe;
+
+    --color-secondary: #64748b;
+    --color-secondary-hover: #475569;
+
+    --color-accent: #0d9488;
+    --color-accent-hover: #0f766e;
+
+    /* ==============================
+       Backgrounds
+       ============================== */
+
+    --color-background: #f1f5f9;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f8fafc;
+    --color-surface-dark: #334155;
+
+    /* ==============================
+       Text colors
+       ============================== */
+
+    --color-text: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+    --color-text-inverse: #ffffff;
+    --color-text-placeholder: #64748b;
+
+    /* ==============================
+       Borders
+       ============================== */
+
+    --color-border: #e2e8f0;
+    --color-border-strong: #cbd5e1;
+
+    /* ==============================
+       Status colors
+       ============================== */
+
+    --color-success: #16a34a;
+    --color-warning: #d97706;
+    --color-danger: #dc2626;
+    --color-info: #0284c7;
+
+    --color-danger-background: #fef2f2;
+    --color-danger-border: #fecaca;
+    --color-danger-text: #b91c1c;
+
+    /* ==============================
+       Font families
+       ============================== */
+
+    --font-family-base: 'Inter', system-ui, sans-serif;
+    --font-family-heading: var(--font-family-base);
+    --font-family-paragraph: var(--font-family-base);
+    --font-family-label: var(--font-family-base);
+    --font-family-input: var(--font-family-base);
+    --font-family-button: var(--font-family-base);
+    --font-family-monospace: monospace;
+
+    /* ==============================
+       Font sizes
+       ============================== */
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+
+    --font-size-h1: 2rem;
+    --font-size-h2: 1.5rem;
+    --font-size-h3: 1.25rem;
+    --font-size-h4: 1.125rem;
+    --font-size-h5: 1rem;
+    --font-size-h6: 0.875rem;
+
+    --font-size-paragraph: var(--font-size-base);
+    --font-size-label: var(--font-size-sm);
+    --font-size-input: var(--font-size-base);
+    --font-size-button: var(--font-size-sm);
+
+    /* ==============================
+       Font weights
+       ============================== */
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --font-weight-h1: var(--font-weight-bold);
+    --font-weight-h2: var(--font-weight-semibold);
+    --font-weight-h3: var(--font-weight-semibold);
+    --font-weight-h4: var(--font-weight-semibold);
+    --font-weight-h5: var(--font-weight-medium);
+    --font-weight-h6: var(--font-weight-medium);
+
+    --font-weight-paragraph: var(--font-weight-normal);
+    --font-weight-label: var(--font-weight-medium);
+    --font-weight-input: var(--font-weight-normal);
+    --font-weight-button: var(--font-weight-semibold);
+
+    /* ==============================
+       Line heights and letter spacing
+       ============================== */
+
+    --line-height-base: 1.5;
+    --line-height-heading: 1.25;
+    --line-height-paragraph: 1.6;
+
+    --letter-spacing-heading: -0.025em;
+    --letter-spacing-base: 0;
+
+    /* ==============================
+       Spacing
+       ============================== */
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 24px;
+    --spacing-2xl: 32px;
+    --spacing-3xl: 48px;
+    --spacing-4xl: 64px;
+
+    /* ==============================
+       Border radius
+       ============================== */
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    /* ==============================
+       Shadows
+       ============================== */
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px rgb(0 0 0 / 0.08);
+    --shadow-lg: 0 10px 20px rgb(0 0 0 / 0.1);
+
+    --shadow-focus: 0 0 0 3px var(--color-primary-light);
+
+    /* ==============================
+       Transitions
+       ============================== */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
+
+    /* ==============================
+       Form controls
+       ============================== */
+
+    --input-height: 50px;
+    --input-radius: var(--radius-md);
+    --input-background: var(--color-surface);
+    --input-border: var(--color-border-strong);
+    --input-border-focus: var(--color-primary);
+
+    --button-height: 50px;
+    --button-radius: var(--radius-md);
+    --button-background: var(--color-primary);
+    --button-background-hover: var(--color-primary-hover);
+    --button-text: var(--color-text-inverse);
+
+    /* ==============================
+       Sidebar
+       ============================== */
+
+    --sidebar-background: var(--color-surface-dark);
+    --sidebar-text: var(--color-background);
+    --sidebar-text-muted: var(--color-border-strong);
+    --sidebar-hover: var(--color-secondary-hover);
+    --sidebar-active: var(--color-primary);
+    --sidebar-border: var(--color-secondary-hover);
+
+    --sidebar-width: 260px;
+    --sidebar-width-collapsed: 64px;
+    --sidebar-link-height: 44px;
+    --sidebar-icon-size: 24px;
+
+    --sidebar-logo-width: 160px;
+    --sidebar-logo-height: 48px;
+
+    --sidebar-header-height: 80px;
+    --sidebar-toggle-size: 36px;
+    --sidebar-toggle-icon-size: 22px;
+
+    /* ==============================
+       Dropdown
+       ============================== */
+
+    --dropdown-height: 44px;
+    --dropdown-max-width: 320px;
+    --dropdown-max-height: 240px;
+    --dropdown-icon-size: 20px;
+    --dropdown-chevron-size: 16px;
+    --dropdown-z-index: 100;
+
+    /* ==============================
+       Login
+       ============================== */
+
+    --login-image-width: 60%;
+    --login-form-max-width: 400px;
+
+    --login-logo-width: 180px;
+    --login-logo-height: 64px;
+
+    --login-background: var(--color-surface);
+    --login-image-background: var(--color-surface-dark);
+}
