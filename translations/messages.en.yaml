@@ -15,3 +15,10 @@ login:
 dashboard:
     title: Dashboard
     logout: Sign out
+
+cms:
+    pages: "Pages"
+    edit: "Edit page"
+editor:
+    image:
+        upload: "Upload image"

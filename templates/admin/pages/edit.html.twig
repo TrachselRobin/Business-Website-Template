@@ -1,0 +1,2 @@
+{% extends 'admin/base_dashboard.html.twig' %}
+{% block dashboard_content %}<a href="{{ path('admin_pages') }}">{{ 'cms.pages'|trans }}</a><h1>{{ 'cms.edit'|trans }}</h1><iframe loading="eager" class="cms-preview" title="{{ 'cms.edit'|trans }}" src="{{ path('admin_page_preview',{page:page}) }}"></iframe>{% endblock %}

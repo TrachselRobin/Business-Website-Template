@@ -1,3 +1,10 @@
 dashboard:
     title: Tableau de bord
     logout: Se déconnecter
+
+cms:
+    pages: "Pages"
+    edit: "Modifier la page"
+editor:
+    image:
+        upload: "Téléverser une image"

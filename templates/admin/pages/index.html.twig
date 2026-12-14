@@ -1,0 +1,2 @@
+{% extends 'admin/base_dashboard.html.twig' %}
+{% block dashboard_content %}<h1>{{ 'cms.pages'|trans }}</h1>{% for key,page in pages %}<p><a href="{{ path('admin_page_edit',{page:key}) }}">{{ page.name }}</a></p>{% endfor %}{% endblock %}
