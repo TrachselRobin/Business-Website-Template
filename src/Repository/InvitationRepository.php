@@ -4,6 +4,8 @@ namespace App\Repository;
 
 use App\Entity\Invitation;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\LockMode;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -11,9 +13,61 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class InvitationRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(
+        ManagerRegistry                         $registry,
+        private readonly EntityManagerInterface $entityManager
+    )
     {
         parent::__construct($registry, Invitation::class);
+    }
+
+    public function consumeToken(
+        string   $tokenHash,
+        callable $onAccept
+    ): bool
+    {
+        return $this->entityManager->wrapInTransaction(
+            function () use ($tokenHash, $onAccept): bool {
+                $invitation = $this->findOneBy([
+                    'tokenHash' => $tokenHash,
+                ]);
+
+                if ($invitation === null) {
+                    return false;
+                }
+
+                $user = $invitation->getUser();
+
+                $this->entityManager->refresh(
+                    $user,
+                    LockMode::PESSIMISTIC_WRITE
+                );
+
+                $this->entityManager->refresh(
+                    $invitation,
+                    LockMode::PESSIMISTIC_WRITE
+                );
+
+                if (
+                    $invitation->getUsedAt() !== null ||
+                    $invitation->getExpiresAt() <= new \DateTimeImmutable() ||
+                    $user->getPassword() !== null
+                ) {
+                    return false;
+                }
+
+                $onAccept($user);
+                $invitation->setUsedAt(new \DateTimeImmutable());
+
+                return true;
+            }
+        );
+    }
+
+    public function save(Invitation $invitation): void
+    {
+        $this->entityManager->persist($invitation);
+        $this->entityManager->flush();
     }
 
 //    /**
