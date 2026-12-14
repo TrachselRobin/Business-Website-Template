@@ -1,0 +1,17 @@
+invitation:
+    title: Konto aktivieren
+    password: Passwort
+    repeat_password: Passwort wiederholen
+    submit: Passwort festlegen
+    success: Dein Konto wurde aktiviert.
+    invalid: Ungültige oder abgelaufene Einladung.
+
+login:
+    title: Anmelden
+    email: E-Mail-Adresse
+    password: Passwort
+    submit: Anmelden
+
+dashboard:
+    title: Übersicht
+    logout: Abmelden

@@ -1,0 +1,17 @@
+invitation:
+    title: Activate your account
+    password: Password
+    repeat_password: Repeat password
+    submit: Set password
+    success: Your account has been activated.
+    invalid: Invalid or expired invitation.
+
+login:
+    title: Sign in
+    email: Email address
+    password: Password
+    submit: Sign in
+
+dashboard:
+    title: Dashboard
+    logout: Sign out
