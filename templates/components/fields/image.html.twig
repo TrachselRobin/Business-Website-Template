@@ -1,0 +1,44 @@
+{% set image_url = content_field(page_key, component_key, field_key) %}
+{% if edit_mode|default(false) %}
+
+    <div
+        class="cms-image"
+        data-controller="content-field"
+        data-content-field-url-value="{{ path('admin_content_save', {page:page_key, component:component_key, field:field_key}) }}"
+        data-content-field-page-value="{{ page_key }}"
+        data-content-field-component-value="{{ component_key }}"
+        data-content-field-key-value="{{ field_key }}"
+        data-action="
+            dragover->content-field#dragover
+            dragleave->content-field#dragleave
+            drop->content-field#drop
+        "
+    >
+        <img
+            src="{{ image_url }}"
+            alt="{{ alt|default('') }}"
+            data-content-field-target="preview"
+        >
+
+        <label class="cms-image-overlay">
+            {{ ux_icon('lucide:image-plus') }}
+
+            <span>{{ 'editor.image.upload'|trans }}</span>
+
+            <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                data-action="change->content-field#upload"
+                class="cms-file-input"
+            >
+        </label>
+    </div>
+
+{% else %}
+
+    <img
+        src="{{ image_url }}"
+        alt="{{ alt|default('') }}"
+    >
+
+{% endif %}

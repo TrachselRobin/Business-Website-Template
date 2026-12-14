@@ -1,0 +1,20 @@
+{% set value = content_field(page_key, component_key, field_key) %}
+{% if edit_mode|default(false) %}
+
+    <input
+        type="text"
+        class="cms-field cms-text"
+        value="{{ value }}"
+        data-controller="content-field"
+        data-content-field-url-value="{{ path('admin_content_save', {page:page_key, component:component_key, field:field_key}) }}"
+        data-content-field-page-value="{{ page_key }}"
+        data-content-field-component-value="{{ component_key }}"
+        data-content-field-key-value="{{ field_key }}"
+        data-action="change->content-field#save"
+    >
+
+{% else %}
+
+    {{ value }}
+
+{% endif %}
