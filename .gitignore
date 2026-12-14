@@ -39,3 +39,6 @@ Thumbs.db
 # Local databases
 *.sqlite
 *.sqlite3
+
+/public/uploads/media/*
+!/public/uploads/media/.gitkeep

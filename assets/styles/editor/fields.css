@@ -1,0 +1,120 @@
+:root {
+    --editor-color: #2563eb;
+    --editor-border: #94a3b8;
+    --editor-background: rgb(37 99 235 / 0.04);
+    --editor-radius: 4px;
+    --editor-success: #16a34a;
+    --editor-danger: #dc2626;
+}
+
+/* Generic fields */
+
+.cms-field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: var(--editor-radius);
+    outline: 1px dashed var(--editor-border);
+
+    background: transparent;
+
+    transition:
+        outline-color 150ms ease,
+        background-color 150ms ease;
+}
+
+.cms-field:hover,
+.cms-field:focus {
+    outline-color: var(--editor-color);
+    background-color: var(--editor-background);
+}
+
+.cms-field:focus {
+    outline: 2px solid var(--editor-color);
+}
+
+/* Textarea */
+
+.cms-textarea {
+    min-height: 80px;
+    resize: vertical;
+    field-sizing: content;
+}
+
+/* Images */
+
+.cms-image {
+    position: relative;
+    overflow: hidden;
+    outline: 1px dashed var(--editor-border);
+}
+
+.cms-image img {
+    display: block;
+    width: 100%;
+}
+
+.cms-image-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: rgb(0 0 0 / 0.5);
+    color: white;
+
+    font: 500 14px system-ui, sans-serif;
+
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+}
+
+.cms-image:hover .cms-image-overlay,
+.cms-image.is-dragging .cms-image-overlay,
+.cms-image:focus-within .cms-image-overlay {
+    opacity: 1;
+}
+
+.cms-image-overlay svg {
+    width: 32px;
+    height: 32px;
+}
+
+.cms-image.is-dragging {
+    outline: 3px solid var(--editor-color);
+}
+
+/* Saving states */
+
+.cms-field.is-saving,
+.cms-image.is-saving {
+    opacity: 0.6;
+}
+
+.cms-field.is-saved,
+.cms-image.is-saved {
+    outline-color: var(--editor-success);
+}
+
+.cms-field.has-error,
+.cms-image.has-error {
+    outline: 2px solid var(--editor-danger);
+}
+
+.cms-file-input { position:absolute; width:1px; height:1px; opacity:0; }
+.cms-image:focus-within .cms-image-overlay {opacity:1;}
