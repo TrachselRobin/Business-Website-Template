@@ -12,6 +12,7 @@
  * The "importmap:require" command can be used to add new entries to this file.
  */
 return [
+    'editor' => ['path' => './assets/editor.js', 'entrypoint' => true],
     'app' => [
         'path' => './assets/app.js',
         'entrypoint' => true,

@@ -1,6 +1,6 @@
 /* Design system */
-@import './variables.css';
-@import './typography.css';
+@import './admin/variables.css';
+@import './admin/typography.css';
 
 /* Generic components */
 @import './components/dropdown.css';

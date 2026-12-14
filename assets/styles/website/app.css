@@ -1,0 +1,6 @@
+@import './variables.css';
+@import './layouts/test.css';
+* { box-sizing: border-box; }
+body { margin:0; background:var(--color-background); color:var(--color-text); font-family:var(--font-family-base); font-size:var(--font-size-base); line-height:1.6; }
+h1,h2,h3 { font-family:var(--font-family-heading); line-height:1.2; }
+h1 {font-size:var(--font-size-h1)} h2 {font-size:var(--font-size-h2)} h3 {font-size:var(--font-size-h3)}

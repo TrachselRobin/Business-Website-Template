@@ -401,3 +401,5 @@
         transition: none;
     }
 }
+
+.cms-preview {width:100%; height:calc(100dvh - 150px); border:1px solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-surface);}

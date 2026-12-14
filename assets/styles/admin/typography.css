@@ -1,0 +1,133 @@
+/* ==============================
+   Base typography
+   ============================== */
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-base);
+    letter-spacing: var(--letter-spacing-base);
+    color: var(--color-text);
+}
+
+/* ==============================
+   Headings
+   ============================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 var(--spacing-lg);
+    font-family: var(--font-family-heading);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+    color: inherit;
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-h1);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-h2);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-h3);
+}
+
+h4 {
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-h4);
+}
+
+h5 {
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-h5);
+}
+
+h6 {
+    font-size: var(--font-size-h6);
+    font-weight: var(--font-weight-h6);
+}
+
+/* ==============================
+   Paragraphs
+   ============================== */
+
+p {
+    margin: 0 0 var(--spacing-lg);
+    font-family: var(--font-family-paragraph);
+    font-size: var(--font-size-paragraph);
+    font-weight: var(--font-weight-paragraph);
+    line-height: var(--line-height-paragraph);
+}
+
+/* ==============================
+   Labels
+   ============================== */
+
+label {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-label);
+}
+
+/* ==============================
+   Form typography
+   ============================== */
+
+input,
+textarea,
+select {
+    font-family: var(--font-family-input);
+    font-size: var(--font-size-input);
+    font-weight: var(--font-weight-input);
+    line-height: var(--line-height-base);
+}
+
+button {
+    font-family: var(--font-family-button);
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-button);
+    line-height: var(--line-height-base);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-placeholder);
+}
+
+/* ==============================
+   Additional typography
+   ============================== */
+
+small {
+    font-size: var(--font-size-sm);
+}
+
+strong,
+b {
+    font-weight: var(--font-weight-bold);
+}
+
+code,
+pre,
+kbd {
+    font-family: var(--font-family-monospace);
+}
+
+a {
+    color: var(--color-primary);
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
