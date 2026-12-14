@@ -1,0 +1,95 @@
+{% set navigation = [
+    {
+        label: 'dashboard.title',
+        icon: 'lucide:layout-dashboard',
+        route: 'app_admin',
+        role: 'ROLE_ADMIN',
+        children: []
+    }
+] %}
+
+<aside class="dashboard-sidebar" data-controller="sidebar">
+
+    <div class="sidebar-header">
+
+        <a href="{{ path('app_admin') }}" class="sidebar-brand">
+            <img src="{{ asset('images/admin/logo.svg') }}"
+                 alt="Logo"
+                 class="sidebar-logo">
+        </a>
+
+        <button type="button"
+                class="sidebar-toggle"
+                data-action="click->sidebar#toggle"
+                aria-label="Toggle sidebar">
+
+            {{ ux_icon('lucide:panel-left-close', {
+                class: 'sidebar-icon-open'
+            }) }}
+
+            {{ ux_icon('lucide:panel-left-open', {
+                class: 'sidebar-icon-closed'
+            }) }}
+
+        </button>
+
+    </div>
+
+    <nav class="sidebar-navigation">
+        <ul>
+            {% for item in navigation %}
+                {% if is_granted(item.role) %}
+                    <li class="sidebar-item">
+
+                        <a href="{{ path(item.route) }}"
+                           title="{{ item.label|trans }}"
+                           class="sidebar-link">
+
+                            {{ ux_icon(item.icon) }}
+
+                            <span class="sidebar-label">
+                                {{ item.label|trans }}
+                            </span>
+                        </a>
+
+                        {% if item.children is not empty %}
+                            <ul class="sidebar-submenu">
+                                {% for child in item.children %}
+                                    {% if is_granted(child.role) %}
+                                        <li>
+                                            <a href="{{ path(child.route) }}">
+                                                {{ child.label|trans }}
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-language-switcher">
+            {% include 'partials/language_switcher.html.twig' %}
+        </div>
+
+        <a href="{{ path('app_logout') }}"
+           data-turbo-prefetch="false"
+           title="{{ 'dashboard.logout'|trans }}"
+           class="sidebar-link">
+
+            {{ ux_icon('lucide:log-out') }}
+
+            <span class="sidebar-label">
+            {{ 'dashboard.logout'|trans }}
+        </span>
+        </a>
+
+    </div>
+
+</aside>

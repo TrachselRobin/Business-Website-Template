@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ 'invitation.submit'|trans }}
+{% endblock %}
+
+{% block body %}
+    <h1>{{ 'invitation.title'|trans }}</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+
+    <button type="submit">
+        {{ 'invitation.submit'|trans }}
+    </button>
+    {{ form_end(form) }}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% set currentLocale = app.request.locale %}
+{% set languages = locale_service.availableLocales %}
+
+{% if is_granted('ROLE_DEVELOPER') %}
+    {% set languages = languages|merge({
+        dev: 'Developer'
+    }) %}
+{% endif %}
+
+{% set items = [] %}
+
+{% for locale, label in languages %}
+    {% set items = items|merge([
+        {
+            label: label,
+            url: path('app_locale_switch', {locale: locale}),
+            selected: currentLocale == locale
+        }
+    ]) %}
+{% endfor %}
+
+{% include 'components/dropdown.html.twig' with {
+    label: languages[currentLocale]|default(currentLocale),
+    icon: 'lucide:globe',
+    searchable: false,
+    items: items
+} only %}

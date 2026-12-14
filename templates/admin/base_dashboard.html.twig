@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="dashboard">
+        {% include 'admin/partials/sidebar.html.twig' %}
+
+        <main class="dashboard-content">
+            {% block dashboard_content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

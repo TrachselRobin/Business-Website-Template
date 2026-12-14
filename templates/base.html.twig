@@ -19,6 +19,8 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+    {% include 'partials/flashes.html.twig' %}
+
+    {% block body %}{% endblock %}
     </body>
 </html>

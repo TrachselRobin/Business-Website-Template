@@ -1,0 +1,5 @@
+invitation:
+    password_mismatch: The passwords do not match.
+    password_required: Please enter a password.
+    password_too_short: The password must contain at least {{ limit }} characters.
+    password_too_long: The password must not exceed {{ limit }} characters.

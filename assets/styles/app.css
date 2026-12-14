@@ -1,3 +1,14 @@
+@import './admin/variables.css';
+@import './admin/sidebar.css';
+@import './components/dropdown.css';
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
