@@ -1,0 +1,38 @@
+.test-component {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-2xl);
+}
+
+.test-component-image {
+    min-width: 0;
+}
+
+.test-component-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.test-component-content {
+    min-width: 0;
+}
+
+.test-component-statistic {
+    margin-top: var(--spacing-xl);
+}
+
+.test-component-statistic h3 {
+    color: var(--color-primary);
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .test-component {
+        grid-template-columns: 1fr;
+        padding: var(--spacing-lg);
+    }
+}

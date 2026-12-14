@@ -1,0 +1,45 @@
+<section class="test-component">
+
+    <div class="test-component-image">
+
+        {% include 'components/fields/image.html.twig' with {
+            field_key: 'image'
+        } %}
+
+    </div>
+
+    <div class="test-component-content">
+
+        <h2>
+            {% include 'components/fields/text.html.twig' with {
+                field_key: 'title'
+            } %}
+        </h2>
+
+        <p>
+            {% include 'components/fields/textarea.html.twig' with {
+                field_key: 'description'
+            } %}
+        </p>
+
+        <div class="test-component-statistic">
+
+            <h3>
+                {% include 'components/fields/number.html.twig' with {
+                    field_key: 'employees',
+                    min: 0,
+                    max: 100000
+                } %}
+            </h3>
+
+            <p>
+                {% include 'components/fields/text.html.twig' with {
+                    field_key: 'employees_label'
+                } %}
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
