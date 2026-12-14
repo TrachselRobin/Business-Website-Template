@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="160"
+     height="48"
+     viewBox="0 0 160 48">
+
+    <text x="0"
+          y="32"
+          font-family="Arial, sans-serif"
+          font-size="24"
+          font-weight="bold"
+          fill="#ffffff">
+        COMPANY
+    </text>
+
+</svg>
