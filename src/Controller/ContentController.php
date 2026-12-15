@@ -5,7 +5,10 @@ namespace App\Controller;
 use App\Entity\Media;
 use App\Enum\RoleName;
 use App\Service\{ContentService, ContentDefinitionRegistry};
+use InvalidArgumentException;
+use JsonException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\{Request, JsonResponse};
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -23,11 +26,11 @@ final class ContentController extends AbstractController
             if ($request->isMethod('DELETE')) $content->reset($page, $component, $field);
             elseif ($d['type'] === 'image') {
                 $file = $request->files->get('image');
-                if (!$file instanceof \Symfony\Component\HttpFoundation\File\UploadedFile || !$file->isValid() || $file->getSize() > 10 * 1024 * 1024) throw new \InvalidArgumentException('Invalid image or size exceeds 10 MB');
+                if (!$file instanceof UploadedFile || !$file->isValid() || $file->getSize() > 10 * 1024 * 1024) throw new InvalidArgumentException('Invalid image or size exceeds 10 MB');
                 $info = @getimagesize($file->getPathname());
                 $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
                 $mime = $file->getMimeType();
-                if (!$info || !isset($extensions[$mime]) || $info['mime'] !== $mime || $info[0] * $info[1] > 40000000) throw new \InvalidArgumentException('Unsupported image');
+                if (!$info || !isset($extensions[$mime]) || $info['mime'] !== $mime || $info[0] * $info[1] > 40000000) throw new InvalidArgumentException('Unsupported image');
                 $name = bin2hex(random_bytes(24)) . '.' . $extensions[$mime];
                 $dir = $this->getParameter('kernel.project_dir') . '/public/uploads/media';
                 $size = $file->getSize();
@@ -40,7 +43,7 @@ final class ContentController extends AbstractController
                 $content->save($page, $component, $field, $data['value'] ?? null);
             }
             return $this->json(['value' => $content->get($page, $component, $field)]);
-        } catch (\InvalidArgumentException|\JsonException $e) {
+        } catch (InvalidArgumentException|JsonException $e) {
             return $this->json(['error' => $e->getMessage()], 422);
         } finally {
             if ($filePath && is_file($filePath)) unlink($filePath);

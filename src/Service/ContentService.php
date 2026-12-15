@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\{Page, ContentField, Media};
 use Doctrine\ORM\EntityManagerInterface;
+use InvalidArgumentException;
 use Symfony\Component\Asset\Packages;
 
 final class ContentService
@@ -24,10 +25,10 @@ final class ContentService
     {
         $d = $this->registry->field($page, $component, $field);
         if ($d['type'] === 'image') {
-            if (!$media) throw new \InvalidArgumentException('Image required');
+            if (!$media) throw new InvalidArgumentException('Image required');
         } elseif ($d['type'] === 'number') {
-            if (!is_int($value) || $value < $d['min'] || $value > $d['max']) throw new \InvalidArgumentException('Invalid number');
-        } elseif (!is_string($value) || strlen($value) > ($d['type'] === 'text' ? 1000 : 20000) || ($d['type'] === 'text' && preg_match('/[\r\n]/', $value))) throw new \InvalidArgumentException('Invalid text');
+            if (!is_int($value) || $value < $d['min'] || $value > $d['max']) throw new InvalidArgumentException('Invalid number');
+        } elseif (!is_string($value) || strlen($value) > ($d['type'] === 'text' ? 1000 : 20000) || ($d['type'] === 'text' && preg_match('/[\r\n]/', $value))) throw new InvalidArgumentException('Invalid text');
         $p = $this->em->find(Page::class, $page) ?? new Page($page, ContentDefinitionRegistry::PAGES[$page]['name']);
         $this->em->persist($p);
         $row = $this->em->find(ContentField::class, ContentField::key($page, $component, $field)) ?? new ContentField($p, $component, $field, $d['type']);

@@ -1,6 +1,9 @@
 <?php
 
 namespace App\Service;
+
+use InvalidArgumentException;
+
 final class ContentDefinitionRegistry
 {
     public const PAGES = ['home' => ['name' => 'Startseite', 'template' => 'website/home.html.twig', 'components' => ['about_company' => 'test', 'our_team' => 'test']]];
@@ -15,6 +18,6 @@ final class ContentDefinitionRegistry
     public function field(string $page, string $component, string $field): array
     {
         $layout = self::PAGES[$page]['components'][$component] ?? null;
-        return self::COMPONENTS[$layout][$field] ?? throw new \InvalidArgumentException('Unknown field');
+        return self::COMPONENTS[$layout][$field] ?? throw new InvalidArgumentException('Unknown field');
     }
 }

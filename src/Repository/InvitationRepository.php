@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Invitation;
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
@@ -50,14 +51,14 @@ class InvitationRepository extends ServiceEntityRepository
 
                 if (
                     $invitation->getUsedAt() !== null ||
-                    $invitation->getExpiresAt() <= new \DateTimeImmutable() ||
+                    $invitation->getExpiresAt() <= new DateTimeImmutable() ||
                     $user->getPassword() !== null
                 ) {
                     return false;
                 }
 
                 $onAccept($user);
-                $invitation->setUsedAt(new \DateTimeImmutable());
+                $invitation->setUsedAt(new DateTimeImmutable());
 
                 return true;
             }

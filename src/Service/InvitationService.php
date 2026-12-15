@@ -42,7 +42,7 @@ class InvitationService
         if (
             $invitation === null ||
             $invitation->getUsedAt() !== null ||
-            $invitation->getExpiresAt() <= new \DateTimeImmutable() ||
+            $invitation->getExpiresAt() <= new DateTimeImmutable() ||
             $invitation->getUser()->getPassword() !== null
         ) {
             return null;
