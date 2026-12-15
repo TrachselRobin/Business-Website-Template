@@ -88,7 +88,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function __serialize(): array
     {
-        $data = (array) $this;
+        $data = (array)$this;
 
         $data["\0" . self::class . "\0password"] =
             $this->password !== null

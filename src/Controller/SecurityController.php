@@ -14,7 +14,7 @@ class SecurityController extends AbstractController
     #[Route(path: '/admin/login', name: 'app_login')]
     public function login(
         AuthenticationUtils $authenticationUtils,
-        RandomImageService $randomImageService
+        RandomImageService  $randomImageService
     ): Response
     {
         // get the login error if there is one
