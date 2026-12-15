@@ -1,0 +1,25 @@
+{% for invitation in invitations %}
+    <tr>
+        <td>{{ invitation.email }}</td>
+        <td><span class="record-status {{ invitation.status }}">{{ ('developer.' ~ invitation.status)|trans }}</span></td>
+        {% for timestamp in [invitation.createdAt, invitation.expiresAt, invitation.usedAt] %}
+            <td>
+                {% if timestamp %}
+                    <time datetime="{{ timestamp|date('c') }}">{{ timestamp|date('d.m.Y H:i') }}</time>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        {% endfor %}
+        <td>
+            {% if invitation.status == 'active' %}
+                <form action="{{ path('developer_delete_invitation', {id: invitation.id}) }}" method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete_invitation') }}">
+                    <button>{{ 'developer.delete'|trans }}</button>
+                </form>
+            {% endif %}
+        </td>
+    </tr>
+{% else %}
+    <tr><td colspan="6" class="empty-list">{{ ('developer.no_' ~ status.value)|trans }}</td></tr>
+{% endfor %}

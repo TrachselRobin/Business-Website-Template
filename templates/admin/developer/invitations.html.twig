@@ -13,31 +13,40 @@
     </nav>
 {% endblock %}
 
+{% block actions %}
+    {% if status.value == 'inactive' %}
+        <a href="{{ path('developer_invitations') }}">{{ 'developer.invite'|trans }}</a>
+    {% else %}
+        <section data-controller="invitation"
+                 data-action="pagehide@window->invitation#clear turbo:before-cache@document->invitation#clear">
+            <form class="manage-form" method="post" action="{{ path('developer_invite') }}"
+                  data-turbo="false" data-action="submit->invitation#create">
+                <input type="hidden" name="_token" value="{{ csrf_token('invite_admin') }}">
+                <input type="email" name="email" maxlength="180" required placeholder="{{ 'developer.email'|trans }}"
+                       aria-label="{{ 'developer.email'|trans }}">
+                <button disabled data-invitation-target="submit">{{ 'developer.invite'|trans }}</button>
+            </form>
+            <p hidden role="alert" data-invitation-target="error">{{ 'developer.conflict'|trans }}</p>
+            <div hidden data-invitation-target="result">
+                <label>{{ 'developer.once'|trans }}
+                    <input type="text" readonly autocomplete="off" data-invitation-target="url">
+                </label>
+                <button type="button" data-action="invitation#copy">{{ 'developer.copy'|trans }}</button>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}
+
 {% block records %}
     <thead>
         <tr>
             {% for column in ['email', 'status', 'created_at', 'expires_at', 'used_at'] %}
                 <th scope="col">{{ ('developer.' ~ column)|trans }}</th>
             {% endfor %}
+            <th scope="col">{{ 'developer.action'|trans }}</th>
         </tr>
     </thead>
-    <tbody>
-        {% for invitation in invitations %}
-            <tr>
-                <td>{{ invitation.email }}</td>
-                <td><span class="record-status {{ invitation.status }}">{{ ('developer.' ~ invitation.status)|trans }}</span></td>
-                {% for timestamp in [invitation.createdAt, invitation.expiresAt, invitation.usedAt] %}
-                    <td>
-                        {% if timestamp %}
-                            <time datetime="{{ timestamp|date('c') }}">{{ timestamp|date('d.m.Y H:i') }}</time>
-                        {% else %}
-                            —
-                        {% endif %}
-                    </td>
-                {% endfor %}
-            </tr>
-        {% else %}
-            <tr><td colspan="5" class="empty-list">{{ ('developer.no_' ~ status.value)|trans }}</td></tr>
-        {% endfor %}
+    <tbody id="invitation-rows">
+        {% include 'admin/developer/_invitation_rows.html.twig' %}
     </tbody>
 {% endblock %}

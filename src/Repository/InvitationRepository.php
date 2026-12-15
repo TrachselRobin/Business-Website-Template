@@ -3,11 +3,13 @@
 namespace App\Repository;
 
 use App\Entity\Invitation;
+use App\Entity\User;
 use App\Enum\InvitationFilter;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -22,42 +24,55 @@ class InvitationRepository extends ServiceEntityRepository
         parent::__construct($registry, Invitation::class);
     }
 
-    public function consumeToken(
-        string   $tokenHash,
-        callable $onAccept
-    ): bool {
-        return $this->entityManager->wrapInTransaction(
-            function () use ($tokenHash, $onAccept): bool {
-                $invitation = $this->findOneBy([
-                    'tokenHash' => $tokenHash,
-                ]);
-
-                if ($invitation === null) {
-                    return false;
-                }
-
-                $user = $invitation->getUser();
-
-                $this->entityManager->refresh(
-                    $user,
-                    LockMode::PESSIMISTIC_WRITE
-                );
-
-                $this->entityManager->refresh(
-                    $invitation,
-                    LockMode::PESSIMISTIC_WRITE
-                );
-
-                if (!$invitation->canBeAccepted()) {
-                    return false;
-                }
-
+    /** @param callable(User): void $onAccept */
+    public function consumeToken(string $tokenHash, callable $onAccept): bool
+    {
+        return $this->changeOpenInvitation(
+            $this->findOneBy(['tokenHash' => $tokenHash]),
+            static function (Invitation $invitation, User $user) use ($onAccept): void {
                 $onAccept($user);
                 $invitation->setUsedAt(new DateTimeImmutable());
-
-                return true;
             }
         );
+    }
+
+    public function deleteOpen(int $id): bool
+    {
+        return $this->changeOpenInvitation(
+            $this->find($id),
+            function (Invitation $invitation): void {
+                $this->entityManager->remove($invitation);
+            }
+        );
+    }
+
+    /** @param callable(Invitation, User): void $change */
+    private function changeOpenInvitation(?Invitation $invitation, callable $change): bool
+    {
+        $user = $invitation?->getUser();
+        if ($invitation === null || $user === null) {
+            return false;
+        }
+
+        return $this->entityManager->wrapInTransaction(function () use ($invitation, $user, $change): bool {
+            // Lock in the same order for activation, deletion and reissuing.
+            $this->entityManager->refresh($user, LockMode::PESSIMISTIC_WRITE);
+            $current = $this->createQueryBuilder('invitation')
+                ->where('invitation.id = :id')
+                ->setParameter('id', $invitation->getId())
+                ->getQuery()
+                ->setHint(Query::HINT_REFRESH, true)
+                ->setLockMode(LockMode::PESSIMISTIC_WRITE)
+                ->getOneOrNullResult();
+
+            if (!$current instanceof Invitation || !$current->canBeAccepted()) {
+                return false;
+            }
+
+            $change($current, $user);
+
+            return true;
+        });
     }
 
     public function save(Invitation $invitation): void
@@ -67,14 +82,14 @@ class InvitationRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return list<array{email: string, createdAt: DateTimeImmutable, expiresAt: DateTimeImmutable, usedAt: ?DateTimeImmutable, status: string}>
+     * @return list<array{id: int, email: string, createdAt: DateTimeImmutable, expiresAt: DateTimeImmutable, usedAt: ?DateTimeImmutable, status: string}>
      */
     public function listByStatus(InvitationFilter $filter): array
     {
         $active = 'invitation.usedAt IS NULL AND invitation.expiresAt > :now AND account.password IS NULL';
 
         return $this->createQueryBuilder('invitation')
-            ->select('account.email', 'invitation.createdAt', 'invitation.expiresAt', 'invitation.usedAt')
+            ->select('invitation.id', 'account.email', 'invitation.createdAt', 'invitation.expiresAt', 'invitation.usedAt')
             ->addSelect("CASE
                 WHEN invitation.usedAt IS NOT NULL THEN 'used'
                 WHEN invitation.expiresAt <= :now THEN 'expired'

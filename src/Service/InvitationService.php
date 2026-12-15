@@ -3,17 +3,50 @@
 namespace App\Service;
 
 use App\Entity\Invitation;
+use App\Entity\Role;
 use App\Entity\User;
+use App\Enum\RoleName;
 use App\Repository\InvitationRepository;
 use DateTimeImmutable;
+use Doctrine\DBAL\LockMode;
+use Doctrine\ORM\EntityManagerInterface;
+use LogicException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class InvitationService
 {
     public function __construct(
-        private readonly InvitationRepository        $invitationRepository,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly InvitationRepository $invitationRepository,
         private readonly UserPasswordHasherInterface $passwordHasher
     ) {
+    }
+
+    public function inviteAdmin(string $email): ?string
+    {
+        return $this->entityManager->wrapInTransaction(function () use ($email): ?string {
+            $role = $this->entityManager->getRepository(Role::class)->findOneBy(['name' => RoleName::ADMIN->value])
+                ?? throw new LogicException('Missing admin role');
+
+            $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
+            if ($user === null) {
+                $user = (new User())->setRole($role)->setEmail($email);
+                $this->entityManager->persist($user);
+            } else {
+                $this->entityManager->refresh($user, LockMode::PESSIMISTIC_WRITE);
+                if ($user->getPassword() !== null || $user->getRole() !== $role) {
+                    return null;
+                }
+
+                foreach ($this->invitationRepository->findBy(['user' => $user, 'usedAt' => null]) as $invitation) {
+                    if ($invitation->canBeAccepted()) {
+                        return null;
+                    }
+                }
+            }
+
+            return $this->createInvitation($user);
+        });
     }
 
     public function createInvitation(User $user): string
