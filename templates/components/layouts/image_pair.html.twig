@@ -1,0 +1,5 @@
+<div class="site-image-pair">
+    {% for index in 1..2 %}
+        {% include 'components/fields/image.html.twig' with {field_key: 'image_' ~ index} %}
+    {% endfor %}
+</div>

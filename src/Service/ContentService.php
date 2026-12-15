@@ -94,11 +94,38 @@ final readonly class ContentService
             return;
         }
 
+        if ($definition['type'] === ContentFieldType::LINK) {
+            if (!is_string($value) || !$this->isValidLink($value)) {
+                throw new InvalidArgumentException('Use an HTTPS or HTTP URL, /path, #anchor, mailto: or tel:');
+            }
+
+            return;
+        }
+
         $singleLine = $definition['type'] === ContentFieldType::TEXT;
         $maxLength = $singleLine ? 1000 : 20000;
         if (!is_string($value) || strlen($value) > $maxLength || ($singleLine && preg_match('/[\r\n]/', $value))) {
             throw new InvalidArgumentException('Invalid text');
         }
+    }
+
+    private function isValidLink(string $url): bool
+    {
+        if ($url === '') {
+            return true;
+        }
+
+        if (strlen($url) > 2048 || preg_match('/[\x00-\x20\x7f\\\\]/', $url)) {
+            return false;
+        }
+
+        return match (true) {
+            str_starts_with($url, '/') => !str_starts_with($url, '//'),
+            str_starts_with($url, '#') => true,
+            str_starts_with($url, 'mailto:') => filter_var(substr($url, 7), FILTER_VALIDATE_EMAIL) !== false,
+            str_starts_with($url, 'tel:') => preg_match('/^tel:\+?[0-9().-]+$/D', $url) === 1,
+            default => preg_match('~^https?://~i', $url) === 1 && filter_var($url, FILTER_VALIDATE_URL) !== false,
+        };
     }
 
     public function reset(string $page, string $component, string $field): void

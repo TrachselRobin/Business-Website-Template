@@ -1,0 +1,11 @@
+<div class="site-social-links">
+    {% for index in 1..3 %}
+        <div>
+            {% set label %}
+                {% include 'components/fields/image.html.twig' with {field_key: 'image_' ~ index} %}
+                {% include 'components/fields/text.html.twig' with {field_key: 'title_' ~ index} %}
+            {% endset %}
+            {% include 'components/fields/link.html.twig' with {field_key: 'url_' ~ index, label: label} %}
+        </div>
+    {% endfor %}
+</div>

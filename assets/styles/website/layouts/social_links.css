@@ -1,0 +1,17 @@
+.site-social-links,
+.site-social-links a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.site-social-links img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+}
+
+.site-social-links .cms-image {
+    width: 10rem;
+}

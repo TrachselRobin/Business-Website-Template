@@ -1,0 +1,5 @@
+<div class="site-gallery">
+    {% for index in 1..3 %}
+        {% include 'components/fields/image.html.twig' with {field_key: 'image_' ~ index} %}
+    {% endfor %}
+</div>

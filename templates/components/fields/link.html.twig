@@ -1,0 +1,15 @@
+{% set url = content_field(page_key, component_key, field_key) %}
+{% if edit_mode %}
+    {{ label }}
+    <input type="text" class="cms-field cms-text" value="{{ url }}" maxlength="2048"
+           placeholder="https://…" aria-label="{{ 'editor.link'|trans }}"
+           data-controller="content-field"
+           data-content-field-url-value="{{ path('admin_content_save', {
+               page: page_key, component: component_key, field: field_key
+           }) }}"
+           data-action="change->content-field#save">
+{% elseif url %}
+    <a href="{{ url }}">{{ label }}</a>
+{% else %}
+    {{ label }}
+{% endif %}

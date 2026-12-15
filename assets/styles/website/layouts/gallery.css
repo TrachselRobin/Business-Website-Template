@@ -1,0 +1,17 @@
+.site-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 48rem) {
+    .site-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+.site-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}

@@ -1,0 +1,8 @@
+<dl class="site-statistics">
+    {% for index in 1..3 %}
+        <div>
+            <dt>{% include 'components/fields/textarea.html.twig' with {field_key: 'text_' ~ index} %}</dt>
+            <dd>{% include 'components/fields/text.html.twig' with {field_key: 'title_' ~ index} %}</dd>
+        </div>
+    {% endfor %}
+</dl>

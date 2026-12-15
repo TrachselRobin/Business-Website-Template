@@ -1,0 +1,11 @@
+<section class="site-text-image">
+    <div>
+        <h2>{% include 'components/fields/text.html.twig' with {field_key: 'title'} %}</h2>
+        <p>{% include 'components/fields/textarea.html.twig' with {field_key: 'description'} %}</p>
+        {% set label %}
+            {% include 'components/fields/text.html.twig' with {field_key: 'label'} %}
+        {% endset %}
+        {% include 'components/fields/link.html.twig' with {field_key: 'url', label: label} %}
+    </div>
+    {% include 'components/fields/image.html.twig' with {field_key: 'image'} %}
+</section>

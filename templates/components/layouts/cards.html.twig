@@ -1,0 +1,13 @@
+<div class="site-cards">
+    {% for index in 1..3 %}
+        <article>
+            {% include 'components/fields/image.html.twig' with {field_key: 'image_' ~ index} %}
+            <h2>{% include 'components/fields/text.html.twig' with {field_key: 'title_' ~ index} %}</h2>
+            <p>{% include 'components/fields/textarea.html.twig' with {field_key: 'text_' ~ index} %}</p>
+            {% set label %}
+                {% include 'components/fields/text.html.twig' with {field_key: 'label_' ~ index} %}
+            {% endset %}
+            {% include 'components/fields/link.html.twig' with {field_key: 'url_' ~ index, label: label} %}
+        </article>
+    {% endfor %}
+</div>

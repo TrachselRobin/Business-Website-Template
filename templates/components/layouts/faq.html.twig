@@ -1,0 +1,8 @@
+<div class="site-faq">
+    {% for index in 1..3 %}
+        <details {{ edit_mode ? 'open' }}>
+            <summary>{% include 'components/fields/text.html.twig' with {field_key: 'title_' ~ index} %}</summary>
+            <p>{% include 'components/fields/textarea.html.twig' with {field_key: 'text_' ~ index} %}</p>
+        </details>
+    {% endfor %}
+</div>

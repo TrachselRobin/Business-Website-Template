@@ -1,0 +1,10 @@
+<section class="site-call-to-action">
+    <div>
+        <h2>{% include 'components/fields/text.html.twig' with {field_key: 'title'} %}</h2>
+        <p>{% include 'components/fields/textarea.html.twig' with {field_key: 'description'} %}</p>
+    </div>
+    {% set label %}
+        {% include 'components/fields/text.html.twig' with {field_key: 'label'} %}
+    {% endset %}
+    {% include 'components/fields/link.html.twig' with {field_key: 'url', label: label} %}
+</section>

@@ -1,0 +1,11 @@
+.site-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 48rem) {
+    .site-cards {
+        grid-template-columns: 1fr;
+    }
+}

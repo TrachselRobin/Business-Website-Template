@@ -1,6 +1,56 @@
 @import './variables.css';
 @import './layouts/test.css';
-* { box-sizing: border-box; }
-body { margin:0; background:var(--color-background); color:var(--color-text); font-family:var(--font-family-base); font-size:var(--font-size-base); line-height:1.6; }
-h1,h2,h3 { font-family:var(--font-family-heading); line-height:1.2; }
-h1 {font-size:var(--font-size-h1)} h2 {font-size:var(--font-size-h2)} h3 {font-size:var(--font-size-h3)}
+@import './layouts/image_text.css';
+@import './layouts/text_image.css';
+@import './layouts/contrast.css';
+@import './layouts/image_pair.css';
+@import './layouts/gallery.css';
+@import './layouts/columns.css';
+@import './layouts/cards.css';
+@import './layouts/faq.css';
+@import './layouts/quote.css';
+@import './layouts/call_to_action.css';
+@import './layouts/statistics.css';
+@import './layouts/social_links.css';
+@import './layouts/intro.css';
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-family-heading);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+main > * + * {
+    margin-block-start: var(--spacing-xl);
+}

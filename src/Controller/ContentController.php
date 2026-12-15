@@ -23,8 +23,7 @@ final class ContentController extends AbstractController
         string         $field,
         Request        $request,
         ContentService $content,
-    ): JsonResponse
-    {
+    ): JsonResponse {
         if (!$this->isCsrfTokenValid('cms_edit', $request->headers->get('X-CSRF-Token'))) {
             return $this->json(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
