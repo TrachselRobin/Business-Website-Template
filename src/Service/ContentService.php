@@ -2,50 +2,111 @@
 
 namespace App\Service;
 
-use App\Entity\{Page, ContentField, Media};
-use Doctrine\ORM\EntityManagerInterface;
+use App\Entity\ContentField;
+use App\Entity\Media;
+use App\Enum\ContentFieldType;
+use App\Repository\ContentFieldRepository;
 use InvalidArgumentException;
 use Symfony\Component\Asset\Packages;
+use Throwable;
 
-final class ContentService
+/** @phpstan-import-type FieldDefinition from ContentDefinitionRegistry */
+final readonly class ContentService
 {
-    public function __construct(private EntityManagerInterface $em, private ContentDefinitionRegistry $registry, private Packages $assets)
+    public function __construct(
+        private ContentFieldRepository $fields,
+        private ContentDefinitionRegistry $registry,
+        private MediaStorage $mediaStorage,
+        private Packages $assets,
+    ) {
+    }
+
+    public function isImage(string $page, string $component, string $field): bool
     {
+        return $this->registry->field($page, $component, $field)['type'] === ContentFieldType::IMAGE;
     }
 
     public function get(string $page, string $component, string $field): mixed
     {
         $definition = $this->registry->field($page, $component, $field);
-        $row = $this->em->find(ContentField::class, ContentField::key($page, $component, $field));
-        if ($definition['type'] === 'image') return $row?->media ? $this->assets->getUrl('uploads/media/' . $row->media->id) : $this->assets->getUrl($definition['default']);
-        return $row && $row->type === $definition['type'] ? $row->value : $definition['default'];
+        $contentField = $this->fields->findField($page, $component, $field);
+
+        if ($definition['type'] === ContentFieldType::IMAGE) {
+            $path = $contentField?->media
+                ? MediaStorage::DIRECTORY . '/' . $contentField->media->id
+                : $definition['default'];
+
+            return $this->assets->getUrl($path);
+        }
+
+        return $contentField?->type === $definition['type']->value
+            ? $contentField->value
+            : $definition['default'];
     }
 
-    public function save(string $page, string $component, string $field, mixed $value, ?Media $media = null): void
+    public function save(string $page, string $component, string $field, mixed $value): void
     {
-        $d = $this->registry->field($page, $component, $field);
-        if ($d['type'] === 'image') {
-            if (!$media) throw new InvalidArgumentException('Image required');
-        } elseif ($d['type'] === 'number') {
-            if (!is_int($value) || $value < $d['min'] || $value > $d['max']) throw new InvalidArgumentException('Invalid number');
-        } elseif (!is_string($value) || strlen($value) > ($d['type'] === 'text' ? 1000 : 20000) || ($d['type'] === 'text' && preg_match('/[\r\n]/', $value))) throw new InvalidArgumentException('Invalid text');
-        $p = $this->em->find(Page::class, $page) ?? new Page($page, ContentDefinitionRegistry::PAGES[$page]['name']);
-        $this->em->persist($p);
-        $row = $this->em->find(ContentField::class, ContentField::key($page, $component, $field)) ?? new ContentField($p, $component, $field, $d['type']);
-        $row->type = $d['type'];
-        $row->value = $value;
-        $row->media = $media;
-        if ($media) $this->em->persist($media);
-        $this->em->persist($row);
-        $this->em->flush();
+        $definition = $this->registry->field($page, $component, $field);
+        if ($definition['type'] === ContentFieldType::IMAGE) {
+            $media = $this->mediaStorage->storeImage($value);
+            try {
+                $this->saveField($page, $component, $field, ContentFieldType::IMAGE, null, $media);
+            } catch (Throwable $exception) {
+                $this->mediaStorage->discard($media);
+                throw $exception;
+            }
+
+            return;
+        }
+
+        $this->validateValue($definition, $value);
+        $this->saveField($page, $component, $field, $definition['type'], $value);
+    }
+
+    private function saveField(
+        string $page,
+        string $component,
+        string $field,
+        ContentFieldType $type,
+        mixed $value,
+        ?Media $media = null,
+    ): void {
+        $contentField = $this->fields->findField($page, $component, $field);
+        if ($contentField === null) {
+            $pageEntity = $this->fields->findOrCreatePage($page, $this->registry->page($page)['name']);
+            $contentField = new ContentField($pageEntity, $component, $field, $type->value);
+        }
+
+        $contentField->type = $type->value;
+        $contentField->value = $value;
+        $contentField->media = $media;
+        $this->fields->save($contentField);
+    }
+
+    /** @param FieldDefinition $definition */
+    private function validateValue(array $definition, mixed $value): void
+    {
+        if ($definition['type'] === ContentFieldType::NUMBER) {
+            if (!is_int($value) || $value < $definition['min'] || $value > $definition['max']) {
+                throw new InvalidArgumentException('Invalid number');
+            }
+
+            return;
+        }
+
+        $singleLine = $definition['type'] === ContentFieldType::TEXT;
+        $maxLength = $singleLine ? 1000 : 20000;
+        if (!is_string($value) || strlen($value) > $maxLength || ($singleLine && preg_match('/[\r\n]/', $value))) {
+            throw new InvalidArgumentException('Invalid text');
+        }
     }
 
     public function reset(string $page, string $component, string $field): void
     {
         $this->registry->field($page, $component, $field);
-        if ($row = $this->em->find(ContentField::class, ContentField::key($page, $component, $field))) {
-            $this->em->remove($row);
-            $this->em->flush();
+        $contentField = $this->fields->findField($page, $component, $field);
+        if ($contentField !== null) {
+            $this->fields->remove($contentField);
         }
     }
 }

@@ -2,9 +2,10 @@
 
 namespace App\Entity;
 
+use App\Repository\ContentFieldRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: ContentFieldRepository::class)]
 #[ORM\Table(name: 'cms_field')]
 class ContentField
 {
