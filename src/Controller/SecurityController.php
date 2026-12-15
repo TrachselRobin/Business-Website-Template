@@ -15,8 +15,7 @@ class SecurityController extends AbstractController
     public function login(
         AuthenticationUtils $authenticationUtils,
         RandomImageService  $randomImageService
-    ): Response
-    {
+    ): Response {
         // get the login error if there is one
         $error = $authenticationUtils->getLastAuthenticationError();
 

@@ -14,8 +14,7 @@ class SetPasswordType extends AbstractType
     public function buildForm(
         FormBuilderInterface $builder,
         array                $options
-    ): void
-    {
+    ): void {
         $builder->add('plainPassword', RepeatedType::class, [
             'type' => PasswordType::class,
             'mapped' => false,
@@ -48,8 +47,7 @@ class SetPasswordType extends AbstractType
 
     public function configureOptions(
         OptionsResolver $resolver
-    ): void
-    {
+    ): void {
         $resolver->setDefaults([
             'csrf_protection' => true,
         ]);

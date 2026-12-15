@@ -9,8 +9,7 @@ class RandomImageService
     public function __construct(
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
-    )
-    {
+    ) {
     }
 
     public function getRandomImage(string $folder): ?string

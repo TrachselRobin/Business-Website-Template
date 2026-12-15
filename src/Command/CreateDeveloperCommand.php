@@ -24,8 +24,7 @@ readonly class CreateDeveloperCommand
         private UserRepository         $userRepository,
         private InvitationService      $invitationService,
         private UrlGeneratorInterface  $urlGenerator
-    )
-    {
+    ) {
     }
 
     public function __invoke(SymfonyStyle $io): int
