@@ -18,12 +18,13 @@ final class ContentController extends AbstractController
 {
     #[Route('/admin/content/{page}/{component}/{field}', name: 'admin_content_save', methods: ['POST', 'DELETE'])]
     public function save(
-        string $page,
-        string $component,
-        string $field,
-        Request $request,
+        string         $page,
+        string         $component,
+        string         $field,
+        Request        $request,
         ContentService $content,
-    ): JsonResponse {
+    ): JsonResponse
+    {
         if (!$this->isCsrfTokenValid('cms_edit', $request->headers->get('X-CSRF-Token'))) {
             return $this->json(['error' => 'Invalid CSRF token'], Response::HTTP_FORBIDDEN);
         }
