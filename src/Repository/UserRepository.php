@@ -33,6 +33,15 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
+    /** @return array{total: int, active: int} */
+    public function accountTotals(): array
+    {
+        return $this->createQueryBuilder('account')
+            ->select('COUNT(account.id) AS total', 'COUNT(account.password) AS active')
+            ->getQuery()
+            ->getSingleResult();
+    }
+
     /** @return list<array{email: string, roleName: string, activated: int}> */
     public function listAccounts(): array
     {

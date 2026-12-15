@@ -1,6 +1,21 @@
 dashboard:
     title: Vue d’ensemble
     logout: Se déconnecter
+    period: Période
+    week: 7 derniers jours
+    year: 12 derniers mois
+    all: Depuis le début
+    metric: Indicateur
+    views: Pages vues
+    sign_ins: Connexions
+    activations: Comptes activés
+    views_description: Pages publiques uniquement, visites répétées comprises.
+    sign_ins_description: Connexions réussies à l’administration.
+    activations_description: Comptes activés par un lien d’invitation.
+    empty: Aucune activité sur cette période
+    users: Comptes utilisateurs
+    current: Situation actuelle, tous rôles confondus
+    total: Total utilisateurs
 
 cms:
     pages: "Pages"

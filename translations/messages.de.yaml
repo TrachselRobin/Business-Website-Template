@@ -15,6 +15,21 @@ login:
 dashboard:
     title: Übersicht
     logout: Abmelden
+    period: Zeitraum
+    week: Letzte 7 Tage
+    year: Letzte 12 Monate
+    all: Gesamtzeitraum
+    metric: Aktivität
+    views: Seitenaufrufe
+    sign_ins: Anmeldungen
+    activations: Kontoaktivierungen
+    views_description: Nur öffentliche Seiten. Wiederholte Aufrufe zählen mit.
+    sign_ins_description: Erfolgreiche Anmeldungen im Adminbereich.
+    activations_description: Über Einladungslinks aktivierte Konten.
+    empty: Keine Aktivität in diesem Zeitraum
+    users: Benutzerkonten
+    current: Aktueller Stand über alle Rollen
+    total: Benutzer gesamt
 
 cms:
     pages: "Seiten"

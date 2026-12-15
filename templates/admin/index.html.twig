@@ -1,9 +1,91 @@
 {% extends 'admin/base_dashboard.html.twig' %}
 
-{% block title %}
-    {{ 'dashboard.title'|trans }}
-{% endblock %}
+{% block title %}{{ 'dashboard.title'|trans }}{% endblock %}
 
 {% block dashboard_content %}
-    <h1>{{ 'dashboard.title'|trans }}</h1>
+    <section class="overview" data-metric="{{ metric }}">
+        <header class="overview-header">
+            <div>
+                <h1>{{ 'dashboard.title'|trans }}</h1>
+                <p>{{ start|date('d.m.Y') }} – {{ today|date('d.m.Y') }}</p>
+            </div>
+            <nav class="overview-periods" aria-label="{{ 'dashboard.period'|trans }}">
+                {% for option in periods %}
+                    <a href="{{ path('app_admin', {period: option.value, metric: metric}) }}"
+                       {% if period == option.value %}aria-current="page"{% endif %}>
+                        {{ ('dashboard.' ~ option.value)|trans }}
+                    </a>
+                {% endfor %}
+            </nav>
+        </header>
+
+        <nav class="overview-metrics" aria-label="{{ 'dashboard.metric'|trans }}">
+            {% for name, total in totals %}
+                <a class="overview-card overview-metric" data-metric="{{ name }}"
+                   href="{{ path('app_admin', {period: period, metric: name}) }}"
+                   {% if name == metric %}aria-current="page"{% endif %}>
+                    <span class="overview-symbol" aria-hidden="true">
+                        {{ ux_icon('overview-' ~ name|replace({'_': '-'})) }}
+                    </span>
+                    <span>
+                        {{ ('dashboard.' ~ name)|trans }}
+                        <strong>{{ total|number_format(0, '.', ' ') }}</strong>
+                    </span>
+                </a>
+            {% endfor %}
+        </nav>
+
+        <div class="overview-panels">
+            <section class="overview-card activity-panel">
+                <h2>{{ ('dashboard.' ~ metric)|trans }}</h2>
+                <p>{{ ('dashboard.' ~ metric ~ '_description')|trans }}</p>
+                <div class="activity-scroll">
+                    <div class="activity-chart" style="--columns: {{ points|length }}">
+                        {% for line in 4..0 %}
+                            <div class="activity-guide" aria-hidden="true">
+                                <span>{{ (line * tick)|number_format(0, '.', ' ') }}</span>
+                            </div>
+                        {% endfor %}
+                        <ol class="activity-bars">
+                            {% for key, point in points %}
+                                <li tabindex="0" aria-label="{{ key }} · {{ point.value }}" style="--height: {{ point.value / (4 * tick) * 100 }}%">
+                                    <span class="activity-column"></span>
+                                    <span class="activity-value">{{ point.value|number_format(0, '.', ' ') }}</span>
+                                    <span class="activity-date">{{ point.label }}</span>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                        {% if totals[metric] == 0 %}
+                            <span class="activity-empty">{{ 'dashboard.empty'|trans }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="overview-card account-panel">
+                <h2>{{ 'dashboard.users'|trans }}</h2>
+                <p>{{ 'dashboard.current'|trans }}</p>
+                {% set activeShare = accounts.total ? (accounts.active / accounts.total * 100) : 0 %}
+                <div class="account-ring" style="--active-share: {{ activeShare }}%">
+                    <div>
+                        <strong>{{ accounts.total|number_format(0, '.', ' ') }}</strong>
+                        {{ 'dashboard.total'|trans }}
+                    </div>
+                </div>
+                <dl class="account-breakdown">
+                    <div>
+                        <dt>{{ 'developer.active'|trans }}</dt>
+                        <dd>{{ accounts.active }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'developer.pending'|trans }}</dt>
+                        <dd>{{ accounts.total - accounts.active }}</dd>
+                    </div>
+                </dl>
+                {% if is_granted(enum('App\\Enum\\RoleName').DEVELOPER.value) %}
+                    <a href="{{ path('developer_users') }}">{{ 'developer.users'|trans }} <span aria-hidden="true">→</span></a>
+                {% endif %}
+            </section>
+        </div>
+    </section>
 {% endblock %}

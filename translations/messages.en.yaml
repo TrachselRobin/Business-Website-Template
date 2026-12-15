@@ -15,6 +15,21 @@ login:
 dashboard:
     title: Overview
     logout: Sign out
+    period: Time period
+    week: Last 7 days
+    year: Last 12 months
+    all: All time
+    metric: Activity metric
+    views: Page views
+    sign_ins: Sign-ins
+    activations: Account activations
+    views_description: Public pages only. Repeat views are counted.
+    sign_ins_description: Successful sign-ins to the admin panel.
+    activations_description: Accounts activated through invitation links.
+    empty: No activity in this period
+    users: User accounts
+    current: Current totals across all roles
+    total: Total users
 
 cms:
     pages: "Pages"
