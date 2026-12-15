@@ -11,32 +11,16 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class LocaleController extends AbstractController
 {
-    #[Route(
-        '/locale/{locale}',
-        name: 'app_locale_switch',
-        methods: ['GET']
-    )]
-    public function switchLocale(
-        string        $locale,
-        Request       $request,
-        LocaleService $localeService
-    ): Response
+    #[Route('/locale/{locale}', name: 'app_locale_switch', methods: ['GET'])]
+    public function switchLocale(string $locale, Request $request, LocaleService $localeService): Response
     {
-        $session = $request->getSession();
-
-        if ($locale === 'dev') {
+        if ($locale === LocaleService::DEVELOPER_LOCALE) {
             $this->denyAccessUnlessGranted(RoleName::DEVELOPER->value);
-        } else {
-            if (!$localeService->isAvailable($locale)) {
-                throw $this->createNotFoundException(
-                    'Language not available.'
-                );
-            }
-
-            $session->set('_normal_locale', $locale);
         }
 
-        $session->set('_locale', $locale);
+        if (!$localeService->selectLocale($request->getSession(), $locale)) {
+            throw $this->createNotFoundException('Language not available.');
+        }
 
         return $this->redirectToRoute('app_admin');
     }

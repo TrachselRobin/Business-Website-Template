@@ -16,8 +16,7 @@ class LocaleSubscriber implements EventSubscriberInterface
         private readonly Security       $security,
         private readonly LocaleSwitcher $localeSwitcher,
         private readonly LocaleService  $localeService
-    )
-    {
+    ) {
     }
 
     public function onKernelRequest(RequestEvent $event): void
@@ -37,13 +36,11 @@ class LocaleSubscriber implements EventSubscriberInterface
 
         $locale = $session->get('_locale', $defaultLocale);
 
-        if ($locale === 'dev') {
-            if (!$this->security->isGranted(RoleName::DEVELOPER->value)) {
-                $locale = $session->get('_normal_locale', $defaultLocale);
-            }
+        if ($locale === LocaleService::DEVELOPER_LOCALE && !$this->security->isGranted(RoleName::DEVELOPER->value)) {
+            $locale = $session->get('_normal_locale', $defaultLocale);
         }
 
-        if ($locale !== 'dev' && !$this->localeService->isAvailable($locale)) {
+        if ($locale !== LocaleService::DEVELOPER_LOCALE && !$this->localeService->isAvailable($locale)) {
             $locale = $defaultLocale;
         }
 

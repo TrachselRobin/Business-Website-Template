@@ -13,8 +13,7 @@ class InvitationService
     public function __construct(
         private readonly InvitationRepository        $invitationRepository,
         private readonly UserPasswordHasherInterface $passwordHasher
-    )
-    {
+    ) {
     }
 
     public function createInvitation(User $user): string
@@ -39,23 +38,13 @@ class InvitationService
             'tokenHash' => hash('sha256', $token),
         ]);
 
-        if (
-            $invitation === null ||
-            $invitation->getUsedAt() !== null ||
-            $invitation->getExpiresAt() <= new DateTimeImmutable() ||
-            $invitation->getUser()->getPassword() !== null
-        ) {
-            return null;
-        }
-
-        return $invitation;
+        return $invitation?->canBeAccepted() ? $invitation : null;
     }
 
     public function acceptInvitation(
         string $token,
         string $plainPassword
-    ): bool
-    {
+    ): bool {
         return $this->invitationRepository->consumeToken(
             hash('sha256', $token),
             function (User $user) use ($plainPassword): void {

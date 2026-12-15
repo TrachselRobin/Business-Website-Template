@@ -17,16 +17,14 @@ class InvitationRepository extends ServiceEntityRepository
     public function __construct(
         ManagerRegistry                         $registry,
         private readonly EntityManagerInterface $entityManager
-    )
-    {
+    ) {
         parent::__construct($registry, Invitation::class);
     }
 
     public function consumeToken(
         string   $tokenHash,
         callable $onAccept
-    ): bool
-    {
+    ): bool {
         return $this->entityManager->wrapInTransaction(
             function () use ($tokenHash, $onAccept): bool {
                 $invitation = $this->findOneBy([
@@ -49,11 +47,7 @@ class InvitationRepository extends ServiceEntityRepository
                     LockMode::PESSIMISTIC_WRITE
                 );
 
-                if (
-                    $invitation->getUsedAt() !== null ||
-                    $invitation->getExpiresAt() <= new DateTimeImmutable() ||
-                    $user->getPassword() !== null
-                ) {
+                if (!$invitation->canBeAccepted()) {
                     return false;
                 }
 
@@ -71,28 +65,28 @@ class InvitationRepository extends ServiceEntityRepository
         $this->entityManager->flush();
     }
 
-//    /**
-//     * @return Invitation[] Returns an array of Invitation objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('i')
-//            ->andWhere('i.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('i.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    //    /**
+    //     * @return Invitation[] Returns an array of Invitation objects
+    //     */
+    //    public function findByExampleField($value): array
+    //    {
+    //        return $this->createQueryBuilder('i')
+    //            ->andWhere('i.exampleField = :val')
+    //            ->setParameter('val', $value)
+    //            ->orderBy('i.id', 'ASC')
+    //            ->setMaxResults(10)
+    //            ->getQuery()
+    //            ->getResult()
+    //        ;
+    //    }
 
-//    public function findOneBySomeField($value): ?Invitation
-//    {
-//        return $this->createQueryBuilder('i')
-//            ->andWhere('i.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    //    public function findOneBySomeField($value): ?Invitation
+    //    {
+    //        return $this->createQueryBuilder('i')
+    //            ->andWhere('i.exampleField = :val')
+    //            ->setParameter('val', $value)
+    //            ->getQuery()
+    //            ->getOneOrNullResult()
+    //        ;
+    //    }
 }

@@ -30,6 +30,14 @@ class Invitation
     #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $usedAt = null;
 
+    public function canBeAccepted(): bool
+    {
+        return $this->usedAt === null
+            && $this->expiresAt > new DateTimeImmutable()
+            && $this->user !== null
+            && $this->user->getPassword() === null;
+    }
+
     public function getId(): ?int
     {
         return $this->id;
