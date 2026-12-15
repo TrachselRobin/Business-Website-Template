@@ -18,13 +18,33 @@ dashboard:
     total: Total utilisateurs
 
 cms:
+    name: "Nom de page"
+    create: "Créer la page"
+    save: "Enregistrer"
+    structure: "Composants"
+    configure: "Configurer"
+    add: "Ajouter"
+    up: "Monter"
+    down: "Descendre"
+    remove: "Retirer"
+    confirm: "Retirer ce composant de la page ?"
+    empty: "Cette page ne contient aucun composant."
+    invalid: "Vérifiez le nom et le chemin. Utilisez un chemin unique et disponible comme a-propos."
     pages: "Pages"
     edit: "Modifier la page"
 editor:
+    link: "Destination du lien"
     image:
         upload: "Téléverser une image"
 
 developer:
+    invite: "Inviter un administrateur"
+    once: "Copiez maintenant. Ce lien apparaît uniquement ici et expire dans 24 heures."
+    copy: "Copier"
+    action: "Action"
+    delete: "Supprimer"
+    closed: "Cette invitation est close."
+    conflict: "Échec de l’invitation. Vérifiez l’adresse, les comptes et les invitations en cours."
     title: Développeur
     users: Liste des utilisateurs
     invitations: Liens d’invitation
@@ -44,3 +64,19 @@ developer:
     no_users: Aucun utilisateur.
     no_active: Aucune invitation active.
     no_inactive: Aucune invitation inactive.
+
+layouts:
+    test: "Entreprise et chiffre clé"
+    image_text: "Image à gauche"
+    text_image: "Image à droite"
+    contrast: "Bande contrastée"
+    image_pair: "Deux images"
+    gallery: "Trois images"
+    columns: "Trois colonnes"
+    cards: "Trois cartes"
+    faq: "Questions fréquentes"
+    quote: "Citation"
+    call_to_action: "Appel à l’action"
+    statistics: "Chiffres clés"
+    social_links: "Réseaux sociaux"
+    intro: "Introduction"

@@ -32,13 +32,33 @@ dashboard:
     total: Benutzer gesamt
 
 cms:
+    name: "Seitenname"
+    create: "Seite erstellen"
+    save: "Speichern"
+    structure: "Komponenten"
+    configure: "Anpassen"
+    add: "Hinzufügen"
+    up: "Nach oben"
+    down: "Nach unten"
+    remove: "Entfernen"
+    confirm: "Komponente von der Seite entfernen?"
+    empty: "Diese Seite hat noch keine Komponenten."
+    invalid: "Bitte Namen und URL prüfen. Der Pfad muss eindeutig und verfügbar sein, z. B. ueber-uns."
     pages: "Seiten"
     edit: "Seite bearbeiten"
 editor:
+    link: "Linkziel"
     image:
         upload: "Bild hochladen"
 
 developer:
+    invite: "Admin einladen"
+    once: "Jetzt kopieren. Der Link wird nur hier angezeigt und ist 24 Stunden gültig."
+    copy: "Kopieren"
+    action: "Aktion"
+    delete: "Löschen"
+    closed: "Die Einladung ist nicht mehr offen."
+    conflict: "Einladung nicht erstellt. E-Mail, bestehendes Konto und offene Einladungen prüfen."
     title: Entwickler
     users: Benutzerliste
     invitations: Einladungslinks
@@ -58,3 +78,19 @@ developer:
     no_users: Keine Benutzer gefunden.
     no_active: Keine aktiven Einladungen.
     no_inactive: Keine inaktiven Einladungen.
+
+layouts:
+    test: "Unternehmen mit Kennzahl"
+    image_text: "Bild links, Text rechts"
+    text_image: "Text links, Bild rechts"
+    contrast: "Kontrastband"
+    image_pair: "Zwei Bilder"
+    gallery: "Drei Bilder"
+    columns: "Drei Textspalten"
+    cards: "Drei Bildkarten"
+    faq: "Häufige Fragen"
+    quote: "Zitat"
+    call_to_action: "Handlungsaufforderung"
+    statistics: "Kennzahlen"
+    social_links: "Social-Media-Links"
+    intro: "Einleitung"

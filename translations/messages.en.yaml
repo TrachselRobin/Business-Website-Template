@@ -32,13 +32,33 @@ dashboard:
     total: Total users
 
 cms:
+    name: "Page name"
+    create: "Create page"
+    save: "Save"
+    structure: "Components"
+    configure: "Configure"
+    add: "Add"
+    up: "Move up"
+    down: "Move down"
+    remove: "Remove"
+    confirm: "Remove this component from the page?"
+    empty: "This page has no components yet."
+    invalid: "Check the name and URL. Choose a unique, available path such as about-us."
     pages: "Pages"
     edit: "Edit page"
 editor:
+    link: "Link destination"
     image:
         upload: "Upload image"
 
 developer:
+    invite: "Invite admin"
+    once: "Copy now. This link is only shown here and expires in 24 hours."
+    copy: "Copy"
+    action: "Action"
+    delete: "Delete"
+    closed: "This invitation is no longer open."
+    conflict: "Could not invite. Check the email, existing accounts and open invitations."
     title: Developer
     users: User list
     invitations: Invitation links
@@ -58,3 +78,19 @@ developer:
     no_users: No users found.
     no_active: No active invitations.
     no_inactive: No inactive invitations.
+
+layouts:
+    test: "Company and statistic"
+    image_text: "Image left, text right"
+    text_image: "Text left, image right"
+    contrast: "Contrast band"
+    image_pair: "Two images"
+    gallery: "Three images"
+    columns: "Three columns"
+    cards: "Three cards"
+    faq: "FAQ"
+    quote: "Quote"
+    call_to_action: "Call to action"
+    statistics: "Statistics"
+    social_links: "Social links"
+    intro: "Introduction"
