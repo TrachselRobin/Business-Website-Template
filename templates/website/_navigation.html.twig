@@ -1,0 +1,6 @@
+<nav>
+    {% for key, page in content_registry.pages %}
+        {% set url = key == 'home' ? path('website_home') : path('website_page', {slug: page.slug}) %}
+        <a href="{{ url }}" {% if page_key == key %}aria-current="page"{% endif %}>{{ page.name }}</a>
+    {% endfor %}
+</nav>

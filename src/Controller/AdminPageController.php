@@ -20,6 +20,10 @@ final class AdminPageController extends AbstractController
     #[Route('/admin/pages', name: 'admin_pages', methods: ['GET'])]
     public function pages(): Response
     {
+        if (!$this->isGranted(RoleName::DEVELOPER->value)) {
+            return $this->redirectToRoute('admin_page_edit', ['page' => 'home']);
+        }
+
         return $this->render('admin/pages/index.html.twig', ['pages' => $this->registry->pages()]);
     }
 
@@ -34,7 +38,12 @@ final class AdminPageController extends AbstractController
     #[Route('/admin/preview/{page}', name: 'admin_page_preview', methods: ['GET'])]
     public function preview(string $page): Response
     {
-        $response = $this->render($this->definition($page)['template'], ['edit_mode' => true]);
+        $definition = $this->definition($page);
+        $response = $this->render($definition['template'], [
+            'page_key' => $page,
+            'definition' => $definition,
+            'edit_mode' => true,
+        ]);
         $response->headers->set('Cache-Control', 'private, no-store');
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
 

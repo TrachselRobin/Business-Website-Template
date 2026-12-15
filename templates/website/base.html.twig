@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="{{ app.request.locale }}">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Company</title>
-<link rel="stylesheet" href="{{ asset('styles/website/app.css') }}">
-{% if edit_mode|default(false) %}<link rel="stylesheet" href="{{ asset('styles/editor/fields.css') }}"><meta name="cms-csrf" content="{{ csrf_token('cms_edit') }}">{{ importmap('editor') }}{% endif %}
-</head><body>{% block body %}{% endblock %}</body></html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ definition.name }}</title>
+        <link rel="stylesheet" href="{{ asset('styles/website/app.css') }}">
+        {% if edit_mode %}
+            <link rel="stylesheet" href="{{ asset('styles/editor/fields.css') }}">
+            <meta name="cms-csrf" content="{{ csrf_token('cms_edit') }}">
+            {{ importmap('editor') }}
+        {% endif %}
+    </head>
+    <body>
+        {% block body %}{% endblock %}
+    </body>
+</html>

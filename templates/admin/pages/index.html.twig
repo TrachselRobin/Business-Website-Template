@@ -1,2 +1,73 @@
 {% extends 'admin/base_dashboard.html.twig' %}
-{% block dashboard_content %}<h1>{{ 'cms.pages'|trans }}</h1>{% for key,page in pages %}<p><a href="{{ path('admin_page_edit',{page:key}) }}">{{ page.name }}</a></p>{% endfor %}{% endblock %}
+
+{% block title %}{{ 'cms.pages'|trans }}{% endblock %}
+
+{% block dashboard_content %}
+    <section class="developer-panel">
+        <header class="developer-heading">
+            <h1>{{ block('title') }}</h1>
+        </header>
+        <form class="manage-form" method="post" action="{{ path('developer_pages_save') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('page_save') }}">
+            <input name="name" required maxlength="160" placeholder="{{ 'cms.name'|trans }}" aria-label="{{ 'cms.name'|trans }}">
+            <input name="slug" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                   placeholder="ueber-uns" aria-label="URL">
+            <button>{{ 'cms.create'|trans }}</button>
+        </form>
+        <div class="developer-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{{ 'cms.name'|trans }}</th>
+                        <th>URL</th>
+                        <th>{{ 'cms.structure'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key, page in pages %}
+                        {% set url = key == 'home' ? path('website_home') : path('website_page', {slug: page.slug}) %}
+                        <tr id="{{ key }}">
+                            <td><a href="{{ path('admin_page_edit', {page: key}) }}">{{ page.name }}</a></td>
+                            <td><a href="{{ url }}" target="_blank" rel="noopener">{{ url }}</a></td>
+                            <td>
+                                <details {{ app.request.query.get('open') == key ? 'open' }}>
+                                    <summary>{{ 'cms.configure'|trans }} ({{ page.components|length }})</summary>
+                                    <form class="manage-form" method="post" action="{{ path('developer_pages_save') }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('page_save') }}">
+                                        <input type="hidden" name="id" value="{{ key }}">
+                                        <input name="name" required maxlength="160" value="{{ page.name }}" aria-label="{{ 'cms.name'|trans }}">
+                                        {% if key != 'home' %}
+                                            <input name="slug" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                                                   value="{{ page.slug }}" aria-label="URL">
+                                        {% endif %}
+                                        <button>{{ 'cms.save'|trans }}</button>
+                                    </form>
+                                    {% set endpoint = path('developer_pages_layout', {id: key}) %}
+                                    {% for instance, type in page.components %}
+                                        <form class="manage-form" method="post" action="{{ endpoint }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('page_layout') }}">
+                                            <input type="hidden" name="key" value="{{ instance }}">
+                                            {{ loop.index }}. {{ ('layouts.' ~ type)|trans }}
+                                            <button name="action" value="up" aria-label="{{ 'cms.up'|trans }}" {{ loop.first ? 'disabled' }}>↑</button>
+                                            <button name="action" value="down" aria-label="{{ 'cms.down'|trans }}" {{ loop.last ? 'disabled' }}>↓</button>
+                                            <button name="action" value="remove" data-turbo-confirm="{{ 'cms.confirm'|trans }}">{{ 'cms.remove'|trans }}</button>
+                                        </form>
+                                    {% endfor %}
+                                    <form class="manage-form" method="post" action="{{ endpoint }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('page_layout') }}">
+                                        <select name="type" aria-label="{{ 'cms.structure'|trans }}">
+                                            {% for type in content_registry.layouts %}
+                                                <option value="{{ type }}">{{ ('layouts.' ~ type)|trans }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button name="action" value="add">{{ 'cms.add'|trans }}</button>
+                                    </form>
+                                </details>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

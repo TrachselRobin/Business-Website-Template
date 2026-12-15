@@ -1,15 +1,13 @@
 {% extends 'website/base.html.twig' %}
 
 {% block body %}
-
-    {% include 'components/layouts/test.html.twig' with {
-        page_key: 'home',
-        component_key: 'about_company'
-    } %}
-
-    {% include 'components/layouts/test.html.twig' with {
-        page_key: 'home',
-        component_key: 'our_team'
-    } %}
-
+    <main>
+        {% for component_key, layout in definition.components %}
+            {% include 'components/layouts/' ~ layout ~ '.html.twig' %}
+        {% else %}
+            {% if edit_mode %}
+                <p>{{ 'cms.empty'|trans }}</p>
+            {% endif %}
+        {% endfor %}
+    </main>
 {% endblock %}

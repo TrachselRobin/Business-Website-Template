@@ -14,6 +14,13 @@ class Page
     #[ORM\Column(length: 160)]
     public string $name;
 
+    #[ORM\Column(length: 80, unique: true, nullable: true)]
+    public ?string $slug = null;
+
+    /** @var list<array{key: string, type: string}>|null */
+    #[ORM\Column(type: 'json', nullable: true)]
+    public ?array $layouts = [];
+
     public function __construct(string $id, string $name)
     {
         $this->id = $id;
