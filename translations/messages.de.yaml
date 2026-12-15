@@ -22,3 +22,24 @@ cms:
 editor:
     image:
         upload: "Bild hochladen"
+
+developer:
+    title: Entwickler
+    users: Benutzerliste
+    invitations: Einladungslinks
+    email: E-Mail-Adresse
+    role: Rolle
+    admin: Administrator
+    status: Status
+    active: Aktiv
+    inactive: Inaktiv
+    pending: Aktivierung ausstehend
+    used: Verwendet
+    expired: Abgelaufen
+    activated: Konto aktiviert
+    created_at: Erstellt am
+    expires_at: Gültig bis
+    used_at: Verwendet am
+    no_users: Keine Benutzer gefunden.
+    no_active: Keine aktiven Einladungen.
+    no_inactive: Keine inaktiven Einladungen.

@@ -403,3 +403,24 @@
 }
 
 .cms-preview {width:100%; height:calc(100dvh - 150px); border:1px solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-surface);}
+
+.sidebar-navigation .sidebar-link {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--sidebar-text);
+}
+
+.sidebar-navigation .sidebar-item {
+    margin-top: var(--spacing-sm);
+}
+
+.sidebar-submenu a {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 720px) {
+    .dashboard-content {
+        padding: var(--spacing-lg);
+    }
+}

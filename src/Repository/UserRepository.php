@@ -33,28 +33,15 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
-    //    /**
-    //     * @return User[] Returns an array of User objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('u')
-    //            ->andWhere('u.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('u.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?User
-    //    {
-    //        return $this->createQueryBuilder('u')
-    //            ->andWhere('u.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /** @return list<array{email: string, roleName: string, activated: int}> */
+    public function listAccounts(): array
+    {
+        return $this->createQueryBuilder('account')
+            ->select('account.email', 'accountRole.name AS roleName')
+            ->addSelect('CASE WHEN account.password IS NULL THEN 0 ELSE 1 END AS activated')
+            ->innerJoin('account.role', 'accountRole')
+            ->orderBy('account.email', 'ASC')
+            ->getQuery()
+            ->getArrayResult();
+    }
 }

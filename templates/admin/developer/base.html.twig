@@ -1,0 +1,20 @@
+{% extends 'admin/base_dashboard.html.twig' %}
+
+{% block title %}{{ block('heading') }} · {{ 'developer.title'|trans }}{% endblock %}
+
+{% block dashboard_content %}
+    <section class="developer-panel">
+        <nav class="developer-shortcuts" aria-label="{{ 'developer.title'|trans }}">
+            {% include 'admin/developer/_navigation.html.twig' with {class: 'developer-tabs'} only %}
+        </nav>
+        <header class="developer-heading">
+            <h1>{% block heading %}{% endblock %}</h1>
+            {% block filters %}{% endblock %}
+        </header>
+        <div class="developer-table">
+            <table>
+                {% block records %}{% endblock %}
+            </table>
+        </div>
+    </section>
+{% endblock %}

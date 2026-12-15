@@ -1,6 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
     globals:
+        content_registry: '@App\Service\ContentDefinitionRegistry'
         locale_service: '@App\Service\LocaleService'
 
 when@test:

@@ -13,7 +13,7 @@ login:
     submit: Sign in
 
 dashboard:
-    title: Dashboard
+    title: Overview
     logout: Sign out
 
 cms:
@@ -22,3 +22,24 @@ cms:
 editor:
     image:
         upload: "Upload image"
+
+developer:
+    title: Developer
+    users: User list
+    invitations: Invitation links
+    email: Email address
+    role: Role
+    admin: Administrator
+    status: Status
+    active: Active
+    inactive: Inactive
+    pending: Pending activation
+    used: Used
+    expired: Expired
+    activated: Account activated
+    created_at: Created
+    expires_at: Expires
+    used_at: Used on
+    no_users: No users found.
+    no_active: No active invitations.
+    no_inactive: No inactive invitations.

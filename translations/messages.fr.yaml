@@ -1,5 +1,5 @@
 dashboard:
-    title: Tableau de bord
+    title: Vue d’ensemble
     logout: Se déconnecter
 
 cms:
@@ -8,3 +8,24 @@ cms:
 editor:
     image:
         upload: "Téléverser une image"
+
+developer:
+    title: Développeur
+    users: Liste des utilisateurs
+    invitations: Liens d’invitation
+    email: Adresse e-mail
+    role: Rôle
+    admin: Administrateur
+    status: Statut
+    active: Actif
+    inactive: Inactif
+    pending: En attente d’activation
+    used: Utilisé
+    expired: Expiré
+    activated: Compte activé
+    created_at: Créé le
+    expires_at: Expire le
+    used_at: Utilisé le
+    no_users: Aucun utilisateur.
+    no_active: Aucune invitation active.
+    no_inactive: Aucune invitation inactive.

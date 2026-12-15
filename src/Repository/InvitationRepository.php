@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Invitation;
+use App\Enum\InvitationFilter;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\LockMode;
@@ -65,28 +66,27 @@ class InvitationRepository extends ServiceEntityRepository
         $this->entityManager->flush();
     }
 
-    //    /**
-    //     * @return Invitation[] Returns an array of Invitation objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('i')
-    //            ->andWhere('i.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('i.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @return list<array{email: string, createdAt: DateTimeImmutable, expiresAt: DateTimeImmutable, usedAt: ?DateTimeImmutable, status: string}>
+     */
+    public function listByStatus(InvitationFilter $filter): array
+    {
+        $active = 'invitation.usedAt IS NULL AND invitation.expiresAt > :now AND account.password IS NULL';
 
-    //    public function findOneBySomeField($value): ?Invitation
-    //    {
-    //        return $this->createQueryBuilder('i')
-    //            ->andWhere('i.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return $this->createQueryBuilder('invitation')
+            ->select('account.email', 'invitation.createdAt', 'invitation.expiresAt', 'invitation.usedAt')
+            ->addSelect("CASE
+                WHEN invitation.usedAt IS NOT NULL THEN 'used'
+                WHEN invitation.expiresAt <= :now THEN 'expired'
+                WHEN account.password IS NOT NULL THEN 'activated'
+                ELSE 'active'
+            END AS status")
+            ->innerJoin('invitation.user', 'account')
+            ->where($filter === InvitationFilter::ACTIVE ? $active : "NOT ($active)")
+            ->setParameter('now', new DateTimeImmutable())
+            ->orderBy('invitation.createdAt', 'DESC')
+            ->addOrderBy('invitation.id', 'DESC')
+            ->getQuery()
+            ->getArrayResult();
+    }
 }

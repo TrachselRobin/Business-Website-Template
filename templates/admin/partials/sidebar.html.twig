@@ -1,13 +1,10 @@
-{% set navigation = [
-    {
-        label: 'dashboard.title',
-        icon: 'lucide:layout-dashboard',
-        route: 'app_admin',
-        role: enum('App\\Enum\\RoleName').ADMIN.value,
-        children: []
-    },
-    {label: 'cms.pages', icon: 'lucide:files', route: 'admin_pages', role: enum('App\\Enum\\RoleName').ADMIN.value, children: []}
-] %}
+{% macro section(route, label, icon, current = true) %}
+    <a href="{{ path(route) }}" class="sidebar-link" title="{{ label|trans }}"
+       {% if current and app.current_route == route %}aria-current="page"{% endif %}>
+        {{ ux_icon(icon) }}
+        <span class="sidebar-label">{{ label|trans }}</span>
+    </a>
+{% endmacro %}
 
 <aside class="dashboard-sidebar" data-controller="sidebar">
 
@@ -38,38 +35,28 @@
 
     <nav class="sidebar-navigation">
         <ul>
-            {% for item in navigation %}
-                {% if is_granted(item.role) %}
-                    <li class="sidebar-item">
-
-                        <a href="{{ path(item.route) }}"
-                           title="{{ item.label|trans }}"
-                           class="sidebar-link">
-
-                            {{ ux_icon(item.icon) }}
-
-                            <span class="sidebar-label">
-                                {{ item.label|trans }}
-                            </span>
-                        </a>
-
-                        {% if item.children is not empty %}
-                            <ul class="sidebar-submenu">
-                                {% for child in item.children %}
-                                    {% if is_granted(child.role) %}
-                                        <li>
-                                            <a href="{{ path(child.route) }}">
-                                                {{ child.label|trans }}
-                                            </a>
-                                        </li>
-                                    {% endif %}
-                                {% endfor %}
-                            </ul>
-                        {% endif %}
-
-                    </li>
-                {% endif %}
-            {% endfor %}
+            <li class="sidebar-item">
+                {{ _self.section('app_admin', 'dashboard.title', 'lucide:layout-dashboard') }}
+            </li>
+            <li class="sidebar-item">
+                {{ _self.section('admin_pages', 'cms.pages', 'lucide:files') }}
+                <ul class="sidebar-submenu">
+                    {% for key, definition in content_registry.pages %}
+                        <li>
+                            <a href="{{ path('admin_page_edit', {page: key}) }}"
+                               {% if app.current_route == 'admin_page_edit' and app.current_route_parameters.page == key %}aria-current="page"{% endif %}>
+                                {{ definition.name }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% if is_granted(enum('App\\Enum\\RoleName').DEVELOPER.value) %}
+                <li class="sidebar-item">
+                    {{ _self.section('developer_users', 'developer.title', 'developer', false) }}
+                    {% include 'admin/developer/_navigation.html.twig' with {class: 'sidebar-submenu'} only %}
+                </li>
+            {% endif %}
         </ul>
     </nav>
 

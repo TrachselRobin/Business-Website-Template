@@ -1,0 +1,36 @@
+{% extends 'admin/developer/base.html.twig' %}
+
+{% block heading %}{{ 'developer.users'|trans }}{% endblock %}
+
+{% block records %}
+    <thead>
+        <tr>
+            <th scope="col">{{ 'developer.email'|trans }}</th>
+            <th scope="col">{{ 'developer.role'|trans }}</th>
+            <th scope="col">{{ 'developer.status'|trans }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.email }}</td>
+                <td>
+                    {% if user.roleName == enum('App\\Enum\\RoleName').DEVELOPER.value %}
+                        {{ 'developer.title'|trans }}
+                    {% elseif user.roleName == enum('App\\Enum\\RoleName').ADMIN.value %}
+                        {{ 'developer.admin'|trans }}
+                    {% else %}
+                        {{ user.roleName }}
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="record-status {{ user.activated ? 'active' : 'pending' }}">
+                        {{ (user.activated ? 'developer.active' : 'developer.pending')|trans }}
+                    </span>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="3" class="empty-list">{{ 'developer.no_users'|trans }}</td></tr>
+        {% endfor %}
+    </tbody>
+{% endblock %}

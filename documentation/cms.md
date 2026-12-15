@@ -8,4 +8,12 @@ Changes save on change/blur. Images accept JPEG, PNG, WebP up to 10 MB and 40 me
 
 Admin and website CSS are isolated using an iframe. The editor uses the same website template. Content is shared across UI locales for now. Page names are currently registry-defined; no rename UI yet. Public route currently only home; add routes for additional pages.
 
-Verification: PHP syntax and JavaScript syntax checks only; Composer, database and browser integration need local verification. Run `php bin/console lint:twig templates`, `php bin/console lint:container`, `php bin/console doctrine:schema:validate` after installation.
+## Admin navigation
+
+Overview opens the dashboard. Pages lists the entries from `ContentDefinitionRegistry` and each submenu entry opens its page editor.
+
+Developer accounts also see a read-only user list at `/developer/users` and invitation records at `/developer/invitations`. Active invitations are unused, unexpired and belong to accounts still awaiting activation. Choose Inactive to see used or expired invitations and those whose accounts have already been activated. The filter is stored in the URL as `?status=active` or `?status=inactive`. Only token hashes are stored, so original invitation URLs cannot be recovered from the list.
+
+## Verification
+
+Run `make check`, `php bin/console lint:twig templates`, `php bin/console lint:container` and `php bin/console doctrine:schema:validate` after installation.

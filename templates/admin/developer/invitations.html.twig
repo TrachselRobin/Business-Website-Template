@@ -1,0 +1,43 @@
+{% extends 'admin/developer/base.html.twig' %}
+
+{% block heading %}{{ 'developer.invitations'|trans }}{% endblock %}
+
+{% block filters %}
+    <nav class="invitation-filters" aria-label="{{ 'developer.status'|trans }}">
+        {% for filter in filters %}
+            <a href="{{ path('developer_invitations', {status: filter.value}) }}"
+               {% if filter == status %}aria-current="page"{% endif %}>
+                {{ ('developer.' ~ filter.value)|trans }}
+            </a>
+        {% endfor %}
+    </nav>
+{% endblock %}
+
+{% block records %}
+    <thead>
+        <tr>
+            {% for column in ['email', 'status', 'created_at', 'expires_at', 'used_at'] %}
+                <th scope="col">{{ ('developer.' ~ column)|trans }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for invitation in invitations %}
+            <tr>
+                <td>{{ invitation.email }}</td>
+                <td><span class="record-status {{ invitation.status }}">{{ ('developer.' ~ invitation.status)|trans }}</span></td>
+                {% for timestamp in [invitation.createdAt, invitation.expiresAt, invitation.usedAt] %}
+                    <td>
+                        {% if timestamp %}
+                            <time datetime="{{ timestamp|date('c') }}">{{ timestamp|date('d.m.Y H:i') }}</time>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% else %}
+            <tr><td colspan="5" class="empty-list">{{ ('developer.no_' ~ status.value)|trans }}</td></tr>
+        {% endfor %}
+    </tbody>
+{% endblock %}

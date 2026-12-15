@@ -3,7 +3,8 @@ import { Controller } from '@hotwired/stimulus';
 export default class extends Controller {
 
     connect() {
-        const collapsed = localStorage.getItem('dashboard.sidebar.collapsed') === 'true';
+        const preference = localStorage.getItem('dashboard.sidebar.collapsed');
+        const collapsed = preference === null ? window.matchMedia('(max-width: 720px)').matches : preference === 'true';
 
         this.element.classList.toggle('collapsed', collapsed);
     }

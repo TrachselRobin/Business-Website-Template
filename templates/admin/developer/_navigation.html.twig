@@ -1,0 +1,9 @@
+<ul class="{{ class }}">
+    {% for route, label in {'developer_users': 'developer.users', 'developer_invitations': 'developer.invitations'} %}
+        <li>
+            <a href="{{ path(route) }}" {% if app.current_route == route %}aria-current="page"{% endif %}>
+                {{ label|trans }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>

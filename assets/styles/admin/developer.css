@@ -1,0 +1,138 @@
+.developer-panel {
+    max-width: 1120px;
+    margin-inline: auto;
+}
+
+.dashboard-sidebar:not(.collapsed) + .dashboard-content .developer-shortcuts {
+    display: none;
+}
+
+.developer-tabs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    border-bottom: 1px solid var(--color-border-strong);
+}
+
+.developer-tabs a,
+.invitation-filters a {
+    display: block;
+    padding-block: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    color: var(--color-text-secondary);
+}
+
+.developer-tabs a {
+    border-bottom: 2px solid transparent;
+}
+
+.developer-tabs a:is(:hover, [aria-current]) {
+    color: var(--color-primary);
+    border-color: currentColor;
+}
+
+.developer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.developer-heading h1 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.invitation-filters {
+    display: flex;
+    padding: var(--spacing-xs);
+    background: var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.invitation-filters a {
+    padding-inline: var(--spacing-lg);
+    border-radius: var(--radius-md);
+}
+
+.invitation-filters a:is(:hover, [aria-current]) {
+    background: var(--color-surface);
+    color: var(--color-primary-hover);
+    box-shadow: var(--shadow-sm);
+}
+
+.developer-table {
+    overflow-x: auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.developer-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.developer-table th,
+.developer-table td {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    white-space: nowrap;
+}
+
+.developer-table th {
+    background: var(--color-surface-hover);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+}
+
+.developer-table td {
+    border-top: 1px solid var(--color-border);
+}
+
+.developer-table tr:hover {
+    background: var(--color-surface-hover);
+}
+
+.developer-table .empty-list {
+    padding: var(--spacing-3xl) var(--spacing-lg);
+    white-space: normal;
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.record-status {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+}
+
+.record-status.active {
+    color: var(--color-accent-hover);
+    background: #ccfbf1;
+}
+
+.record-status.expired {
+    color: var(--color-danger-text);
+    background: var(--color-danger-background);
+}
+
+.record-status.pending {
+    color: var(--color-primary-hover);
+    background: var(--color-primary-light);
+}
