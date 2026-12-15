@@ -1,7 +1,7 @@
 {% set currentLocale = app.request.locale %}
 {% set languages = locale_service.availableLocales %}
 
-{% if is_granted('ROLE_DEVELOPER') %}
+{% if is_granted(enum('App\\Enum\\RoleName').DEVELOPER.value) %}
     {% set languages = languages|merge({
         dev: 'Developer'
     }) %}

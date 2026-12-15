@@ -3,13 +3,14 @@
 namespace App\Controller;
 
 use App\Entity\Media;
+use App\Enum\RoleName;
 use App\Service\{ContentService, ContentDefinitionRegistry};
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\{Request, JsonResponse};
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[IsGranted('ROLE_ADMIN')]
+#[IsGranted(RoleName::ADMIN->value)]
 final class ContentController extends AbstractController
 {
     #[Route('/admin/content/{page}/{component}/{field}', name: 'admin_content_save', methods: ['POST', 'DELETE'])]

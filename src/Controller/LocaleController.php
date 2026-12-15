@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Enum\RoleName;
 use App\Service\LocaleService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +25,7 @@ class LocaleController extends AbstractController
         $session = $request->getSession();
 
         if ($locale === 'dev') {
-            $this->denyAccessUnlessGranted('ROLE_DEVELOPER');
+            $this->denyAccessUnlessGranted(RoleName::DEVELOPER->value);
         } else {
             if (!$localeService->isAvailable($locale)) {
                 throw $this->createNotFoundException(

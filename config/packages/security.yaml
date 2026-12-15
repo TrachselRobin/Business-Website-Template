@@ -37,16 +37,14 @@ security:
             # switch_user: true
 
     role_hierarchy:
-        ROLE_DEVELOPER: ROLE_ADMIN
+        !php/enum App\Enum\RoleName::DEVELOPER->value: !php/enum App\Enum\RoleName::ADMIN->value
 
     # Note: Only the *first* matching rule is applied
     access_control:
         - { path: ^/admin/login$, roles: PUBLIC_ACCESS }
         - { path: ^/invitation/, roles: PUBLIC_ACCESS }
-        - { path: ^/developer(/|$), roles: ROLE_DEVELOPER }
-        - { path: ^/admin(/|$), roles: ROLE_ADMIN }
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/developer(/|$), roles: !php/enum App\Enum\RoleName::DEVELOPER->value }
+        - { path: ^/admin(/|$), roles: !php/enum App\Enum\RoleName::ADMIN->value }
 
 when@test:
     security:

@@ -3,10 +3,10 @@
         label: 'dashboard.title',
         icon: 'lucide:layout-dashboard',
         route: 'app_admin',
-        role: 'ROLE_ADMIN',
+        role: enum('App\\Enum\\RoleName').ADMIN.value,
         children: []
     },
-    {label: 'cms.pages', icon: 'lucide:files', route: 'admin_pages', role: 'ROLE_ADMIN', children: []}
+    {label: 'cms.pages', icon: 'lucide:files', route: 'admin_pages', role: enum('App\\Enum\\RoleName').ADMIN.value, children: []}
 ] %}
 
 <aside class="dashboard-sidebar" data-controller="sidebar">

@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Enum\RoleName;
 use App\Service\ContentDefinitionRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,14 +18,14 @@ final class WebsiteController extends AbstractController
     }
 
     #[Route('/admin/pages', name: 'admin_pages', methods: ['GET'])]
-    #[IsGranted('ROLE_ADMIN')]
+    #[IsGranted(RoleName::ADMIN->value)]
     public function pages(): Response
     {
         return $this->render('admin/pages/index.html.twig', ['pages' => ContentDefinitionRegistry::PAGES]);
     }
 
     #[Route('/admin/pages/{page}', name: 'admin_page_edit', methods: ['GET'])]
-    #[IsGranted('ROLE_ADMIN')]
+    #[IsGranted(RoleName::ADMIN->value)]
     public function edit(string $page): Response
     {
         $this->definition($page);
@@ -32,7 +33,7 @@ final class WebsiteController extends AbstractController
     }
 
     #[Route('/admin/preview/{page}', name: 'admin_page_preview', methods: ['GET'])]
-    #[IsGranted('ROLE_ADMIN')]
+    #[IsGranted(RoleName::ADMIN->value)]
     public function preview(string $page): Response
     {
         $r = $this->render($this->definition($page)['template'], ['edit_mode' => true]);

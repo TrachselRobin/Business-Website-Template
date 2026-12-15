@@ -4,6 +4,7 @@ namespace App\Command;
 
 use App\Entity\Role;
 use App\Entity\User;
+use App\Enum\RoleName;
 use App\Repository\UserRepository;
 use App\Service\InvitationService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -45,10 +46,10 @@ readonly class CreateDeveloperCommand
 
         $role = $this->entityManager
             ->getRepository(Role::class)
-            ->findOneBy(['name' => 'ROLE_DEVELOPER']);
+            ->findOneBy(['name' => RoleName::DEVELOPER->value]);
 
         if ($role === null) {
-            $io->error('ROLE_DEVELOPER does not exist.');
+            $io->error(RoleName::DEVELOPER->value . ' does not exist.');
 
             return Command::FAILURE;
         }

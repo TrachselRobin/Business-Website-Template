@@ -2,6 +2,7 @@
 
 namespace App\EventSubscriber;
 
+use App\Enum\RoleName;
 use App\Service\LocaleService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -37,7 +38,7 @@ class LocaleSubscriber implements EventSubscriberInterface
         $locale = $session->get('_locale', $defaultLocale);
 
         if ($locale === 'dev') {
-            if (!$this->security->isGranted('ROLE_DEVELOPER')) {
+            if (!$this->security->isGranted(RoleName::DEVELOPER->value)) {
                 $locale = $session->get('_normal_locale', $defaultLocale);
             }
         }
